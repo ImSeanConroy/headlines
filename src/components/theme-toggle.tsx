@@ -7,7 +7,6 @@ const ThemeToggle: React.FC = () => {
 
   const handleToggler = () => {
     setTheme(theme === "dark" ? "light" : "dark");
-    console.log(theme)
   };
 
   return (
