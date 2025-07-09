@@ -25,12 +25,12 @@ const ContentPanel = ({ headline, description, imageUrl, align }: ContentPanelPr
         />
 
         <div
-          className={`relative text-left w-[75%] lg:w-[60%] p-6 pt-8 bg-white z-10 ${contentBoxClass}`}
+          className={`relative text-left w-[75%] lg:w-[60%] p-7 pt-8 bg-white dark:bg-zinc-900 z-10 ${contentBoxClass}`}
         >
-          <h1 className="text-4xl md:text-5xl lg:text-5xl font-bold pb-2 uppercase">
+          <h1 className="text-4xl md:text-5xl dark:text-white lg:text-5xl font-bold pb-2 uppercase">
             {headline}
           </h1>
-          <p className="pt-2 md:text-md">{description}</p>
+          <p className="pt-2 md:text-md dark:text-gray-500">{description}</p>
         </div>
       </div>
     </div>

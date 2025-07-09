@@ -1,2 +1,1 @@
-# headlines
-Just the important stuff.
+# Headlines - Just the important stuff.
