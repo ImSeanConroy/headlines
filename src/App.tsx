@@ -1,64 +1,87 @@
+import { useEffect, useState, useCallback } from "react";
 import ContentPanel from "./components/content-panel";
 import ThemeToggle from "./components/theme-toggle";
+import { alignment, content } from "./data/content";
 import type { ContentPanelProps } from "./types/content-panel.ts";
-
-const panels: ContentPanelProps[] = [
-  {
-    headline: "Lorem ipsum dolor sit amet consectetur adipiscing elit",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Egestas euismod nec sit sed massa turpis in. Sit praesent arcu leo lectus pellentesque. Ornare elit orci morbi volutpat. Ut fermentum lorem morbi quis risus amet urna. Urna egestas lorem.",
-    imageUrl: "/img-1.jpg",
-    date: "Monday 24th June 2025",
-    category: "Health & Wellness",
-    align: "left",
-  },
-  {
-    headline: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Egestas euismod nec sit sed massa turpis in. Sit praesent arcu leo lectus pellentesque. Ornare elit orci morbi volutpat. Ut fermentum lorem morbi quis risus amet urna. Urna egestas lorem.",
-    imageUrl: "/img-2.jpg",
-    date: "Saturday 15th March 2025",
-    category: "Politics",
-    align: "right",
-  },
-  {
-    headline: "At vero eos et accusamus et iusto odio dignissimos ducimus",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Egestas euismod nec sit sed massa turpis in. Sit praesent arcu leo lectus pellentesque. Ornare elit orci morbi volutpat. Ut fermentum lorem morbi quis risus amet urna. Urna egestas lorem.",
-    imageUrl: "/img-3.jpg",
-    date: "Thursday 1st May 2025",
-    category: "Business & Finance",
-    align: "left",
-  },
-  {
-    headline: "Ut enim ad minima veniam quis nostrum exercitationem ullam",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Egestas euismod nec sit sed massa turpis in. Sit praesent arcu leo lectus pellentesque. Ornare elit orci morbi volutpat. Ut fermentum lorem morbi quis risus amet urna. Urna egestas lorem.",
-    imageUrl: "/img-4.jpg",
-    date: "Tuesday 18th February 2025",
-    category: "Arts & Culture",
-    align: "left",
-  },
-  {
-    headline: "Quis autem vel eum iure reprehenderit qui in ea voluptate velit",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Egestas euismod nec sit sed massa turpis in. Sit praesent arcu leo lectus pellentesque. Ornare elit orci morbi volutpat. Ut fermentum lorem morbi quis risus amet urna. Urna egestas lorem.",
-    imageUrl: "/img-5.jpg",
-    date: "Friday 11th April 2025",
-    category: "Travel & Leisure",
-    align: "right",
-  },
-];
+import SkeletonPanel from "./components/skeleton-panel.tsx";
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [isError, setIsError] = useState(false);
+  const [data, setData] = useState<Array<Omit<ContentPanelProps, "align">>>([]);
+
+  const fetchData = useCallback(async () => {
+    setIsLoading(true);
+    setIsError(false);
+
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const success = true;
+      if (success) {
+        setData(content);
+      } else {
+        throw new Error("Simulated fetch failure");
+      }
+    } catch (error) {
+      setIsError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  const renderSkeletonPanels = () =>
+    [0, 1, 2].map((_, index) => (
+      <SkeletonPanel key={index} align={alignment[index % alignment.length]} />
+    ));
+
+  if (isLoading) {
+    return (
+      <div className="snap-y snap-mandatory h-screen w-screen overflow-scroll dark:bg-zinc-900 hide-scrollbar">
+        <div className="absolute right-0 bg-white dark:bg-zinc-900 p-4 rounded-bl-2xl z-100">
+          <ThemeToggle />
+        </div>
+        {renderSkeletonPanels()}
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="snap-y snap-mandatory h-screen w-screen overflow-scroll dark:bg-zinc-900 hide-scrollbar">
+        <div className="absolute left-0 bg-white dark:bg-zinc-900 p-4 rounded-br-2xl z-100 w-[75%] lg:w-[60%] 2xl:w-[50%] error-drop-in">
+          <div className="bg-rose-500 px-4 py-4 rounded-2xl flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <p className="text-white md:text-base">
+              We encountered a problem while loading today’s headlines. Please
+              check your internet connection or try again, or come back later.
+            </p>
+            <button
+              onClick={fetchData}
+              className="px-4 py-3 cursor-pointer bg-white text-rose-600 font-semibold rounded-xl hover:bg-rose-100 transition"
+            >
+              Retry
+            </button>
+          </div>
+        </div>
+        <div className="absolute right-0 bg-white dark:bg-zinc-900 p-4 rounded-bl-2xl z-100">
+          <ThemeToggle />
+        </div>
+        {renderSkeletonPanels()}
+      </div>
+    );
+  }
+
   return (
     <div className="snap-y snap-mandatory h-screen w-screen overflow-scroll dark:bg-zinc-900 hide-scrollbar">
       <div className="absolute right-0 bg-white dark:bg-zinc-900 p-4 rounded-bl-2xl z-100">
         <ThemeToggle />
       </div>
 
-      {panels.map((panel, index) => (
-        <ContentPanel key={index} {...panel} />
+      {data.map((panel, index) => (
+        <ContentPanel key={index} {...panel} align={alignment[index]} />
       ))}
     </div>
   );

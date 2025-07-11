@@ -1,12 +1,28 @@
 @import "tailwindcss";
 
+/* Custom dark mode variant targeting .dark ancestor */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Hide scrollbar in Firefox, IE, and WebKit browsers */
 .hide-scrollbar {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE 10+ */
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* IE 10+ */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;               /* Chrome, Safari */
 }
 
-.hide-scrollbar::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
+/* Drop-in animation: slide down from -50px */
+@keyframes dropIn {
+  from {
+    transform: translateY(-50px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Apply dropIn animation */
+.error-drop-in {
+  animation: dropIn 0.4s ease forwards;
 }

@@ -5,4 +5,5 @@ export interface ContentPanelProps {
   date: string;
   category: string;
   align: "left" | "right" | "center";
+  location: string;
 }
