@@ -1,4 +1,4 @@
-import type { ContentPanelProps } from "../types/content-panel.ts";
+import type { ContentPanelProps } from "../../types/content-panel.ts";
 
 const ContentPanel = ({
   headline,
@@ -29,7 +29,7 @@ const ContentPanel = ({
           src={imageUrl}
           alt={headline}
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover bg-zinc-200 dark:bg-zinc-800"
+          className="absolute inset-0 w-full h-full object-cover bg-zinc-200 dark:bg-zinc-800 dark:text-gray-400"
         />
         <div
           className={`flex flex-col gap-3 text-left w-[75%] lg:w-[60%] 2xl:w-[50%] p-7 pt-8 bg-white dark:bg-zinc-900 z-10 ${contentBoxMap[align]}`}

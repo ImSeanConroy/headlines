@@ -1,10 +1,11 @@
 import { useEffect, useState, useCallback } from "react";
-import ContentPanel from "./components/content-panel";
+import ContentPanel from "./components/panels/content-panel";
 import ThemeToggle from "./components/theme-toggle";
 import { alignment } from "./data/content";
 import type { ContentPanelProps } from "./types/content-panel.ts";
-import SkeletonPanel from "./components/skeleton-panel.tsx";
+import SkeletonPanel from "./components/panels/skeleton-panel.tsx";
 import ErrorAlert from "./components/error-alert.tsx";
+import AppPromoPanel from "./components/panels/app-promo-panel.tsx";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -49,9 +50,15 @@ function App() {
               />
             ))
           : data.map((panel, index) => (
-              <ContentPanel key={panel.id} {...panel} align={alignment[index]} />
+              <ContentPanel
+                key={panel.id}
+                {...panel}
+                align={alignment[index]}
+              />
             ))}
       </main>
+
+      <AppPromoPanel />
     </div>
   );
 }
