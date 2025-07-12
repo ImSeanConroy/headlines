@@ -11,18 +11,3 @@
 .hide-scrollbar::-webkit-scrollbar {
   display: none;               /* Chrome, Safari */
 }
-
-/* Drop-in animation: slide down from -50px */
-@keyframes dropIn {
-  from {
-    transform: translateY(-50px);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-/* Apply dropIn animation */
-.error-drop-in {
-  animation: dropIn 0.4s ease forwards;
-}

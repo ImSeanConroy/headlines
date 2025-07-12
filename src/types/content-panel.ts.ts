@@ -1,4 +1,5 @@
 export interface ContentPanelProps {
+  id: string;
   headline: string;
   description: string;
   imageUrl: string;
