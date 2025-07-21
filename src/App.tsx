@@ -5,7 +5,7 @@ import { alignment } from "./data/content";
 import type { ContentPanelProps } from "./types/content-panel.ts";
 import SkeletonPanel from "./components/panels/skeleton-panel.tsx";
 import ErrorAlert from "./components/error-alert.tsx";
-import AppPromoPanel from "./components/panels/app-promo-panel.tsx";
+import Footer from "./components/footer.tsx";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -58,7 +58,7 @@ function App() {
             ))}
       </main>
 
-      <AppPromoPanel />
+      <Footer />
     </div>
   );
 }

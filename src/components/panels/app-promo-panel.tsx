@@ -45,11 +45,42 @@ const AppPromoPanel = () => {
 
           <div className="flex flex-col gap-2 md:gap-0 md:flex-row md:divide-x md:divide-gray-500">
             <p className="md:pr-3 text-md text-gray-500">Sean Conroy © 2025</p>
-            <p className="md:px-3 text-md text-gray-500">Privacy & Legal</p>
-            <p className="md:px-3 text-md text-gray-500">Terms of Use</p>
-            <p className="md:px-3 text-md text-gray-500">Contact</p>
-            <p className="md:px-3 text-md text-gray-500">Careers</p>
-            <p className="md:pl-3 text-md text-gray-500">Newsletter</p>
+            <a
+              href="/privacy"
+              className="md:px-3 text-md text-gray-500 hover:underline"
+            >
+              Privacy & Legal
+            </a>
+            <a
+              href="/terms"
+              className="md:px-3 text-md text-gray-500 hover:underline"
+            >
+              Terms of Use
+            </a>
+            <a
+              href="/terms"
+              className="md:px-3 text-md text-gray-500 hover:underline"
+            >
+              Cookies
+            </a>
+            <a
+              href="/contact"
+              className="md:px-3 text-md text-gray-500 hover:underline"
+            >
+              Contact
+            </a>
+            <a
+              href="/careers"
+              className="md:px-3 text-md text-gray-500 hover:underline"
+            >
+              Careers
+            </a>
+            <a
+              href="/newsletter"
+              className="md:pl-3 text-md text-gray-500 hover:underline"
+            >
+              Newsletter
+            </a>
           </div>
         </div>
       </div>
