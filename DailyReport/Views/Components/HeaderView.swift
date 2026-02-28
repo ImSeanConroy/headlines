@@ -1,13 +1,13 @@
 //
-//  EditorialHeaderView.swift
+//  HeaderView.swift
 //  DailyReport
 //
-//  Created by Sean Conroy on 27/02/2026.
+//  Created by Sean Conroy on 28/02/2026.
 //
 
 import SwiftUI
 
-struct EditorialHeaderView: View {
+struct HeaderView: View {
     
     let title: String
     let description: String
@@ -17,37 +17,38 @@ struct EditorialHeaderView: View {
     }
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            
-            Text(formattedDate)
-                .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(.gray)
-            
-            VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: 18) {
+            Text(formattedDate.uppercased())
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(.secondary)
+    
+            VStack(alignment: .leading, spacing: 1) {
                 Text("Today’s outlook is")
                     .font(.system(size: 30, weight: .bold))
-                
+    
                 Text(title)
                     .font(.system(size: 30, weight: .bold))
                     .foregroundStyle(.secondary)
-                
+            
                 Text("as yesterday")
                     .font(.system(size: 30, weight: .bold))
             }
-            
             Text(description)
                 .font(.system(size: 16))
-                .foregroundStyle(.gray)
-                .lineSpacing(5)
-                .padding(.trailing)
+                .foregroundStyle(.secondary)
+                .lineSpacing(4)
+                .padding(.top, 4)
         }
+        .listRowBackground(Color.clear)
     }
 }
 
 #Preview {
-    EditorialHeaderView(
+    HeaderView(
         title: "Example",
-        description: "Example"
+        description: "Markets remain steady while geopolitical tensions and macroeconomic signals continue to shape near-term sentiment."
     )
-        .padding(.horizontal)
+    .padding(.horizontal)
 }
+
+

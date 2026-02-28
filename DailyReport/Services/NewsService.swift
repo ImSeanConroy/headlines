@@ -10,7 +10,7 @@ import Foundation
 struct NewsService {
     
     func fetchNews() async throws -> [NewsItem] {
-        try await Task.sleep(nanoseconds: 500_000_000)
+        try await Task.sleep(nanoseconds: 1_000_000_000)
         
         return [
             NewsItem(category: "Markets",
@@ -27,7 +27,15 @@ struct NewsService {
             
             NewsItem(category: "Climate",
                      headline: "Severe flooding displaces thousands",
-                     impact: .medium)
+                     impact: .medium),
+            
+            NewsItem(category: "Markets",
+                     headline: "Federal Reserve signals rate pause",
+                    impact: .high),
+            
+            NewsItem(category: "Climate",
+                    headline: "Severe flooding displaces thousands",
+                    impact: .medium),
         ]
     }
 }

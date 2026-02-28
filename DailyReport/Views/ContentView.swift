@@ -11,41 +11,37 @@ struct ContentView: View {
     
     @StateObject private var viewModel = NewsViewModel()
     
+    private var formattedDate: String {
+        Date.now.formatted(.dateTime.weekday(.wide).month(.wide).day().year())
+    }
+    
     var body: some View {
-        ZStack {
-            Color(.systemBackground)
-                .ignoresSafeArea()
-
-            VStack(alignment: .leading, spacing: 32) {
-                
-                TopBarView()
-                
-                if viewModel.isLoading {
-                    Spacer()
-                    
-                    ProgressView()
-                    
-                    Spacer()
-                } else {
-                    Spacer()
-
-                    EditorialHeaderView(
-                        title: "about the same",
-                        description: "Markets are holding steady, but geopolitical risks remain elevated."
-                    )
-
-                    Spacer()
-
-                    VStack(spacing: 10) {
+        NavigationStack {
+            List {
+                HeaderView(
+                    title: "about the same",
+                    description: "Markets remain steady while geopolitical tensions and macroeconomic signals."
+                )
+ 
+                if !viewModel.news.isEmpty {
+                    Section() {
                         ForEach(viewModel.news) { item in
-                            NewsCardView(item: item)
+                            SignalRow(item: item)
                         }
                     }
                 }
             }
-            .padding(.horizontal, 22)
-            .padding(.top, 18)
-            .padding(.bottom, 32)
+            .listStyle(.insetGrouped)
+            .contentMargins(.top, 0, for: .scrollContent)
+            .scrollContentBackground(.hidden)
+            .background(Color(.systemGroupedBackground))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Image(systemName: "plus")
+                }
+            }
         }
         .task {
             await viewModel.loadNews()
