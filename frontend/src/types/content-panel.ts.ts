@@ -3,8 +3,8 @@ export interface ContentPanelProps {
   headline: string;
   description: string;
   imageUrl: string;
-  date: string;
   category: string;
-  align: "left" | "right" | "center";
+  layout: "left" | "right";
   location: string;
+  impact: "high" | "medium" | "low";
 }

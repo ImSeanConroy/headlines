@@ -1,0 +1,34 @@
+import { AlertTriangle, AlertCircle, CheckCircle } from "lucide-react";
+
+const IMPACT_CONFIG = {
+  high: {
+    Icon: AlertTriangle,
+    color: "text-red-600 dark:text-red-500",
+    bg: "bg-red-100 dark:bg-red-900/50",
+  },
+  medium: {
+    Icon: AlertCircle,
+    color: "text-orange-600 dark:text-orange-500",
+    bg: "bg-orange-100 dark:bg-orange-900/50",
+  },
+  low: {
+    Icon: CheckCircle,
+    color: "text-green-600 dark:text-green-500",
+    bg: "bg-green-100 dark:bg-green-900/50",
+  },
+};
+
+const SignalIcon = ({ impact }: { impact: "high" | "medium" | "low" }) => {
+  const config = IMPACT_CONFIG[impact] ?? IMPACT_CONFIG.low;
+  const Icon = config.Icon;
+
+  return (
+    <div
+      className={`flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-xl ${config.bg}`}
+    >
+      <Icon size={16} strokeWidth={2.5} className={config.color} />
+    </div>
+  );
+};
+
+export default SignalIcon;

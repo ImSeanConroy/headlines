@@ -11,57 +11,62 @@ const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
 
 app.use(cors({ origin: CLIENT_ORIGIN }));
 
-app.get("/headlines", (_req: Request, res: Response) => {
+app.get("/reports", (_req: Request, res: Response) => {
   res.json([
     {
       id: "1",
-      headline: "Lorem ipsum dolor sit amet consectetur adipiscing elit",
+      headline: "Massive Earthquake Rocks Turkey and Syria",
       description:
-        "Lorem ipsum dolor sit amet consectetur. Egestas euismod nec sit sed massa turpis in. Sit praesent arcu leo lectus pellentesque. Ornare elit orci morbi volutpat. Ut fermentum lorem morbi quis risus amet urna. Urna egestas lorem.",
-      imageUrl: "/img-1.jpg",
-      date: "Monday 24th June 2025, 10:00 AM",
-      category: "Health & Wellness",
-      location: "New York, USA",
+        "A 7.8 magnitude earthquake struck southeastern Turkey and northwestern Syria early this morning, causing widespread destruction, thousands injured, and triggering emergency responses across the region. Rescue operations are underway.",
+      imageUrl: "/earthquake.jpg",
+      date: "Friday 28th March 2026, 6:45 AM",
+      category: "Natural Disaster",
+      location: "Turkey & Syria",
+      impact: "high"
     },
     {
       id: "2",
-      headline: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem",
+      headline: "Conflict Escalates in Eastern Ukraine",
       description:
-        "Lorem ipsum dolor sit amet consectetur. Egestas euismod nec sit sed massa turpis in. Sit praesent arcu leo lectus pellentesque. Ornare elit orci morbi volutpat. Ut fermentum lorem morbi quis risus amet urna. Urna egestas lorem.",
-      imageUrl: "/img-2.jpg",
-      date: "Saturday 15th March 2025, 2:30 PM",
-      category: "Politics",
-      location: "Washington, D.C.",
+        "Fierce fighting has intensified in eastern Ukraine, with multiple towns affected by artillery strikes. Civilians are being evacuated as international calls for ceasefire grow louder. Humanitarian aid is urgently needed.",
+      imageUrl: "/ukraine-conflict.jpg",
+      date: "Thursday 27th March 2026, 3:30 PM",
+      category: "War & Conflict",
+      location: "Donetsk, Ukraine",
+      impact: "high"
     },
     {
       id: "3",
-      headline: "At vero eos et accusamus et iusto odio dignissimos ducimus",
+      headline: "Major Floods Submerge Parts of India",
       description:
-        "Lorem ipsum dolor sit amet consectetur. Egestas euismod nec sit sed massa turpis in. Sit praesent arcu leo lectus pellentesque. Ornare elit orci morbi volutpat. Ut fermentum lorem morbi quis risus amet urna. Urna egestas lorem.",
-      imageUrl: "/img-3.jpg",
-      date: "Thursday 1st May 2025, 9:15 AM",
-      category: "Business & Finance",
-      location: "London, UK",
+        "Heavy monsoon rains have caused rivers to overflow in northern India, displacing thousands and damaging infrastructure. Rescue teams are using boats to evacuate affected communities. Relief operations are ongoing.",
+      imageUrl: "/india-floods.jpg",
+      date: "Wednesday 26th March 2026, 11:00 AM",
+      category: "Natural Disaster",
+      location: "Uttar Pradesh, India",
+      impact: "medium"
     },
     {
       id: "4",
-      headline: "Ut enim ad minima veniam quis nostrum exercitationem ullam",
+      headline: "Terror Attack at Market in Nairobi",
       description:
-        "Lorem ipsum dolor sit amet consectetur. Egestas euismod nec sit sed massa turpis in. Sit praesent arcu leo lectus pellentesque. Ornare elit orci morbi volutpat. Ut fermentum lorem morbi quis risus amet urna. Urna egestas lorem.",
-      imageUrl: "/img-4.jpg",
-      date: "Tuesday 18th February 2025, 4:00 PM",
-      category: "Arts & Culture",
-      location: "Paris, France",
+        "An explosion in a busy market in Nairobi, Kenya, has killed at least 20 people and injured dozens more. Authorities have launched a full investigation and security has been heightened across the city.",
+      imageUrl: "/nairobi-attack.jpg",
+      date: "Tuesday 25th March 2026, 8:15 PM",
+      category: "Terrorism",
+      location: "Nairobi, Kenya",
+      impact: "medium"
     },
     {
       id: "5",
-      headline: "Quis autem vel eum iure reprehenderit qui in ea voluptate velit",
+      headline: "Wildfires Rage Across California",
       description:
-        "Lorem ipsum dolor sit amet consectetur. Egestas euismod nec sit sed massa turpis in. Sit praesent arcu leo lectus pellentesque. Ornare elit orci morbi volutpat. Ut fermentum lorem morbi quis risus amet urna. Urna egestas lorem.",
-      imageUrl: "/img-5.jpg",
-      date: "Friday 11th April 2025, 11:45 AM",
-      category: "Travel & Leisure",
-      location: "Bali, Indonesia",
+        "Record-breaking heatwaves have fueled wildfires across northern California, forcing thousands to evacuate. Firefighters are battling multiple fronts as communities brace for further destruction.",
+      imageUrl: "/california-wildfires.jpg",
+      date: "Monday 24th March 2026, 5:00 PM",
+      category: "Natural Disaster",
+      location: "California, USA",
+      impact: "low"
     },
   ]);
 });
