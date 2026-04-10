@@ -1,0 +1,261 @@
+data "aws_caller_identity" "current" {}
+
+data "aws_region" "current" {}
+
+# === S3 Bucket Configuration for Frontend ===
+
+resource "aws_s3_bucket" "frontend" {
+  bucket = "${local.name_prefix}-frontend"
+}
+
+resource "aws_s3_bucket_versioning" "frontend" {
+  bucket = aws_s3_bucket.frontend.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "frontend" {
+  bucket = aws_s3_bucket.frontend.id
+
+  block_public_acls       = false
+  block_public_policy     = false
+  ignore_public_acls      = false
+  restrict_public_buckets = false
+}
+
+resource "aws_s3_bucket_policy" "frontend" {
+  bucket = aws_s3_bucket.frontend.id
+
+  policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Sid       = "AllowPublicRead",
+        Effect    = "Allow",
+        Principal = "*",
+        Action    = "s3:GetObject",
+        Resource = [
+          aws_s3_bucket.frontend.arn,
+          "${aws_s3_bucket.frontend.arn}/*"
+
+        ]
+      }
+    ]
+  })
+}
+
+resource "aws_s3_bucket_website_configuration" "frontend" {
+  bucket = aws_s3_bucket.frontend.id
+
+  index_document {
+    suffix = "index.html"
+  }
+
+  error_document {
+    key = "index.html"
+  }
+}
+
+# === GitHub Actions OIDC Configuration ===
+
+data "aws_iam_openid_connect_provider" "github" {
+  arn = "arn:aws:iam::873929131364:oidc-provider/token.actions.githubusercontent.com"
+}
+
+data "aws_iam_policy_document" "github_s3_deploy" {
+  statement {
+    effect = "Allow"
+    actions = [
+      "s3:PutObject",
+      "s3:DeleteObject",
+      "s3:ListBucket"
+    ]
+    resources = [
+      aws_s3_bucket.frontend.arn,
+      "${aws_s3_bucket.frontend.arn}/*"
+    ]
+  }
+}
+
+resource "aws_iam_policy" "github_actions" {
+  name   = "${local.name_prefix}-github-action-policy"
+  policy = data.aws_iam_policy_document.github_s3_deploy.json
+}
+
+
+data "aws_iam_policy_document" "github_actions" {
+  statement {
+    effect = "Allow"
+    actions = [
+      "sts:AssumeRoleWithWebIdentity"
+    ]
+    principals {
+      type        = "Federated"
+      identifiers = [data.aws_iam_openid_connect_provider.github.arn]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+    condition {
+      test     = "StringLike"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = ["repo:${var.github_user}/${var.github_repo}:*"]
+    }
+  }
+}
+
+resource "aws_iam_role" "github_actions" {
+  name   = "${local.name_prefix}-github-actions-role"
+  assume_role_policy = data.aws_iam_policy_document.github_actions.json
+}
+
+resource "aws_iam_role_policy_attachment" "github_actions_attachment" {
+  role       = aws_iam_role.github_actions.name
+  policy_arn = aws_iam_policy.github_actions.arn
+}
+
+# === S3 Configuration for API Service ===
+
+resource "aws_s3_bucket" "artifacts" {
+  bucket = "${local.name_prefix}-artifacts"
+}
+
+resource "aws_s3_bucket_versioning" "artifacts" {
+  bucket = aws_s3_bucket.artifacts.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_object" "api_service_zip" {
+  bucket = aws_s3_bucket.artifacts.id
+  key    = "api-service"
+  source = "./lambda/api-service/function.zip"
+}
+
+resource "aws_s3_object" "api_payload" {
+  bucket = aws_s3_bucket.artifacts.id
+  key    = "payload.json"
+  source = "./lambda/payload.json"
+}
+
+# === Cloud Watch Configuration ===
+
+resource "aws_cloudwatch_log_group" "api_service" {
+  name = "/aws/lambda/${local.name_prefix}-api-service"
+}
+
+# === Lambda Configuration ===
+
+data "aws_iam_policy_document" "api_service_policy" {
+  statement {
+    effect = "Allow"
+    actions = [
+      "logs:CreateLogStream",
+      "logs:PutLogEvents"
+    ]
+    resources = [
+      "arn:aws:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:${aws_cloudwatch_log_group.api_service.name}/*:*"
+    ]
+  }
+  statement {
+    effect = "Allow"
+    actions = [
+      "s3:GetObject"
+    ]
+    resources = [
+      "${aws_s3_bucket.artifacts.arn}/*"
+    ]
+  }
+}
+
+resource "aws_iam_policy" "api_service" {
+  name   = "${local.name_prefix}-api-service-policy"
+  policy = data.aws_iam_policy_document.api_service_policy.json
+}
+
+data "aws_iam_policy_document" "api_service_role" {
+  statement {
+    effect = "Allow"
+    actions = [
+      "sts:AssumeRole"
+    ]
+    principals {
+      type        = "Service"
+      identifiers = ["lambda.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "api_service" {
+  name   = "${local.name_prefix}-api-service-role"
+  assume_role_policy = data.aws_iam_policy_document.api_service_role.json
+}
+
+resource "aws_iam_role_policy_attachment" "api_service_attachment" {
+  role       = aws_iam_role.api_service.name
+  policy_arn = aws_iam_policy.api_service.arn
+}
+
+resource "aws_lambda_function" "api_service" {
+  function_name = "${local.name_prefix}-api-service"
+  handler       = "index.handler"
+  runtime       = "nodejs20.x"
+  role          = aws_iam_role.api_service.arn
+  s3_bucket     = aws_s3_bucket.artifacts.id
+  s3_key        = aws_s3_object.api_service_zip.key
+
+  environment {
+    variables = {
+      BUCKET_NAME = aws_s3_bucket.artifacts.id
+      FILE_KEY    = aws_s3_object.api_payload.key
+    }
+  }
+}
+
+# === Gateway Configuration ===
+
+resource "aws_apigatewayv2_api" "api_service" {
+  name          = "${local.name_prefix}-api-service"
+  protocol_type = "HTTP"
+
+  cors_configuration {
+    allow_origins = ["*"]
+    allow_methods = ["GET"]
+    allow_headers = ["content-type"]
+    max_age       = 300
+  }
+}
+
+resource "aws_apigatewayv2_integration" "api_service" {
+  api_id                 = aws_apigatewayv2_api.api_service.id
+  integration_type       = "AWS_PROXY"
+  integration_uri        = aws_lambda_function.api_service.arn
+  integration_method     = "GET"
+  payload_format_version = "2.0"
+}
+
+resource "aws_apigatewayv2_route" "headlines" {
+  api_id    = aws_apigatewayv2_api.api_service.id
+  route_key = "GET /headlines"
+  target    = "integrations/${aws_apigatewayv2_integration.api_service.id}"
+}
+
+resource "aws_apigatewayv2_stage" "prod" {
+  api_id      = aws_apigatewayv2_api.api_service.id
+  name        = "prod"
+  auto_deploy = true
+}
+
+resource "aws_lambda_permission" "permission" {
+  statement_id  = "AllowAPIGatewayInvoke"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.api_service.arn
+  principal     = "apigateway.amazonaws.com"
+  source_arn    = "${aws_apigatewayv2_api.api_service.execution_arn}/*/*"
+}
