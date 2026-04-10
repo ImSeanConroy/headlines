@@ -1,0 +1,22 @@
+{
+  "name": "imseanconroy-headlines-api",
+  "version": "1.0.0",
+  "main": "index.mjs",
+  "scripts": {
+    "zip": "zip -r ../../infrastructure/lambda/api-service/function.zip ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ImSeanConroy/headlines.git"
+  },
+  "author": "Sean Conroy",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ImSeanConroy/headlines/issues"
+  },
+  "homepage": "https://github.com/ImSeanConroy/headlines#readme",
+  "description": "",
+  "dependencies": {
+    "aws-sdk": "^2.1693.0"
+  }
+}
