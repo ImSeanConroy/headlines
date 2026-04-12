@@ -7,19 +7,32 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		EE43172B2F52177A00529E78 /* DailyReport.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DailyReport.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EEFB634C2F8C1ECF004B258B /* Headlines.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Headlines.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		EED833892F8C3F980085ADF1 /* Exceptions for "Headlines" folder in "Headlines" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = EEFB634B2F8C1ECF004B258B /* Headlines */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		EE43172D2F52177A00529E78 /* DailyReport */ = {
+		EEFB634E2F8C1ECF004B258B /* Headlines */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = DailyReport;
+			exceptions = (
+				EED833892F8C3F980085ADF1 /* Exceptions for "Headlines" folder in "Headlines" target */,
+			);
+			path = Headlines;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		EE4317282F52177A00529E78 /* Frameworks */ = {
+		EEFB63492F8C1ECF004B258B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -29,18 +42,18 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		EE4317222F52177A00529E78 = {
+		EEFB63432F8C1ECF004B258B = {
 			isa = PBXGroup;
 			children = (
-				EE43172D2F52177A00529E78 /* DailyReport */,
-				EE43172C2F52177A00529E78 /* Products */,
+				EEFB634E2F8C1ECF004B258B /* Headlines */,
+				EEFB634D2F8C1ECF004B258B /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		EE43172C2F52177A00529E78 /* Products */ = {
+		EEFB634D2F8C1ECF004B258B /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				EE43172B2F52177A00529E78 /* DailyReport.app */,
+				EEFB634C2F8C1ECF004B258B /* Headlines.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,64 +61,64 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		EE43172A2F52177A00529E78 /* DailyReport */ = {
+		EEFB634B2F8C1ECF004B258B /* Headlines */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = EE4317362F52177B00529E78 /* Build configuration list for PBXNativeTarget "DailyReport" */;
+			buildConfigurationList = EEFB63592F8C1ED1004B258B /* Build configuration list for PBXNativeTarget "Headlines" */;
 			buildPhases = (
-				EE4317272F52177A00529E78 /* Sources */,
-				EE4317282F52177A00529E78 /* Frameworks */,
-				EE4317292F52177A00529E78 /* Resources */,
+				EEFB63482F8C1ECF004B258B /* Sources */,
+				EEFB63492F8C1ECF004B258B /* Frameworks */,
+				EEFB634A2F8C1ECF004B258B /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				EE43172D2F52177A00529E78 /* DailyReport */,
+				EEFB634E2F8C1ECF004B258B /* Headlines */,
 			);
-			name = DailyReport;
+			name = Headlines;
 			packageProductDependencies = (
 			);
-			productName = DailyReport;
-			productReference = EE43172B2F52177A00529E78 /* DailyReport.app */;
+			productName = Headlines;
+			productReference = EEFB634C2F8C1ECF004B258B /* Headlines.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		EE4317232F52177A00529E78 /* Project object */ = {
+		EEFB63442F8C1ECF004B258B /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2630;
-				LastUpgradeCheck = 2630;
+				LastSwiftUpdateCheck = 2640;
+				LastUpgradeCheck = 2640;
 				TargetAttributes = {
-					EE43172A2F52177A00529E78 = {
-						CreatedOnToolsVersion = 26.3;
+					EEFB634B2F8C1ECF004B258B = {
+						CreatedOnToolsVersion = 26.4;
 					};
 				};
 			};
-			buildConfigurationList = EE4317262F52177A00529E78 /* Build configuration list for PBXProject "DailyReport" */;
+			buildConfigurationList = EEFB63472F8C1ECF004B258B /* Build configuration list for PBXProject "Headlines" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = EE4317222F52177A00529E78;
+			mainGroup = EEFB63432F8C1ECF004B258B;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = EE43172C2F52177A00529E78 /* Products */;
+			productRefGroup = EEFB634D2F8C1ECF004B258B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				EE43172A2F52177A00529E78 /* DailyReport */,
+				EEFB634B2F8C1ECF004B258B /* Headlines */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		EE4317292F52177A00529E78 /* Resources */ = {
+		EEFB634A2F8C1ECF004B258B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -115,7 +128,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		EE4317272F52177A00529E78 /* Sources */ = {
+		EEFB63482F8C1ECF004B258B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -125,7 +138,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		EE4317342F52177B00529E78 /* Debug */ = {
+		EEFB63572F8C1ED1004B258B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -178,7 +191,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -189,7 +202,7 @@
 			};
 			name = Debug;
 		};
-		EE4317352F52177B00529E78 /* Release */ = {
+		EEFB63582F8C1ED1004B258B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -236,7 +249,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -246,7 +259,7 @@
 			};
 			name = Release;
 		};
-		EE4317372F52177B00529E78 /* Debug */ = {
+		EEFB635A2F8C1ED1004B258B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -256,6 +269,7 @@
 				DEVELOPMENT_TEAM = 28PW3Z7VAA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Headlines/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -266,7 +280,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.DailyReport;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -278,7 +292,7 @@
 			};
 			name = Debug;
 		};
-		EE4317382F52177B00529E78 /* Release */ = {
+		EEFB635B2F8C1ED1004B258B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -288,6 +302,7 @@
 				DEVELOPMENT_TEAM = 28PW3Z7VAA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Headlines/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -298,7 +313,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.DailyReport;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -313,25 +328,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		EE4317262F52177A00529E78 /* Build configuration list for PBXProject "DailyReport" */ = {
+		EEFB63472F8C1ECF004B258B /* Build configuration list for PBXProject "Headlines" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				EE4317342F52177B00529E78 /* Debug */,
-				EE4317352F52177B00529E78 /* Release */,
+				EEFB63572F8C1ED1004B258B /* Debug */,
+				EEFB63582F8C1ED1004B258B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		EE4317362F52177B00529E78 /* Build configuration list for PBXNativeTarget "DailyReport" */ = {
+		EEFB63592F8C1ED1004B258B /* Build configuration list for PBXNativeTarget "Headlines" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				EE4317372F52177B00529E78 /* Debug */,
-				EE4317382F52177B00529E78 /* Release */,
+				EEFB635A2F8C1ED1004B258B /* Debug */,
+				EEFB635B2F8C1ED1004B258B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = EE4317232F52177A00529E78 /* Project object */;
+	rootObject = EEFB63442F8C1ECF004B258B /* Project object */;
 }
