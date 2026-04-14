@@ -138,6 +138,12 @@ resource "aws_s3_object" "api_service_zip" {
   source = "./lambda/api-service/function.zip"
 }
 
+resource "aws_s3_object" "update_service_zip" {
+  bucket = aws_s3_bucket.artifacts.id
+  key    = "update-service"
+  source = "./lambda/update-service/function.zip"
+}
+
 resource "aws_s3_object" "api_payload" {
   bucket = aws_s3_bucket.artifacts.id
   key    = "payload.json"
@@ -150,7 +156,11 @@ resource "aws_cloudwatch_log_group" "api_service" {
   name = "/aws/lambda/${local.name_prefix}-api-service"
 }
 
-# === Lambda Configuration ===
+resource "aws_cloudwatch_log_group" "update_service" {
+  name = "/aws/lambda/${local.name_prefix}-update-service"
+}
+
+# === API Service Lambda Configuration ===
 
 data "aws_iam_policy_document" "api_service_policy" {
   statement {
@@ -205,7 +215,7 @@ resource "aws_iam_role_policy_attachment" "api_service_attachment" {
 resource "aws_lambda_function" "api_service" {
   function_name = "${local.name_prefix}-api-service"
   handler       = "index.handler"
-  runtime       = "nodejs20.x"
+  runtime       = "nodejs22.x"
   role          = aws_iam_role.api_service.arn
   s3_bucket     = aws_s3_bucket.artifacts.id
   s3_key        = aws_s3_object.api_service_zip.key
@@ -252,10 +262,99 @@ resource "aws_apigatewayv2_stage" "prod" {
   auto_deploy = true
 }
 
-resource "aws_lambda_permission" "permission" {
+resource "aws_lambda_permission" "api_service" {
   statement_id  = "AllowAPIGatewayInvoke"
   action        = "lambda:InvokeFunction"
   function_name = aws_lambda_function.api_service.arn
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_apigatewayv2_api.api_service.execution_arn}/*/*"
+}
+
+# === Update Service Lambda Configuration ===
+
+data "aws_iam_policy_document" "update_service_policy" {
+  statement {
+    effect = "Allow"
+    actions = [
+      "logs:CreateLogStream",
+      "logs:PutLogEvents"
+    ]
+    resources = [
+      "arn:aws:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:${aws_cloudwatch_log_group.update_service.name}/*:*"
+    ]
+  }
+  statement {
+    effect = "Allow"
+    actions = [
+      "s3:GetObject"
+    ]
+    resources = [
+      "${aws_s3_bucket.artifacts.arn}/*"
+    ]
+  }
+}
+
+resource "aws_iam_policy" "update_service" {
+  name   = "${local.name_prefix}-update-service-policy"
+  policy = data.aws_iam_policy_document.update_service_policy.json
+}
+
+data "aws_iam_policy_document" "update_service_role" {
+  statement {
+    effect = "Allow"
+    actions = [
+      "sts:AssumeRole"
+    ]
+    principals {
+      type        = "Service"
+      identifiers = ["lambda.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "update_service" {
+  name   = "${local.name_prefix}-update-service-role"
+  assume_role_policy = data.aws_iam_policy_document.update_service_role.json
+}
+
+resource "aws_iam_role_policy_attachment" "update_service_attachment" {
+  role       = aws_iam_role.update_service.name
+  policy_arn = aws_iam_policy.update_service.arn
+}
+
+resource "aws_lambda_function" "update_service" {
+  function_name = "${local.name_prefix}-update-service"
+  handler       = "index.handler"
+  runtime       = "nodejs22.x"
+  role          = aws_iam_role.update_service.arn
+  s3_bucket     = aws_s3_bucket.artifacts.id
+  s3_key        = aws_s3_object.update_service_zip.key
+
+  environment {
+    variables = {
+      BUCKET_NAME = aws_s3_bucket.artifacts.id
+      FILE_KEY    = aws_s3_object.api_payload.key
+    }
+  }
+}
+
+# === Event Bridge Configuration ===
+
+resource "aws_cloudwatch_event_rule" "update_service" {
+  name                = "${local.name_prefix}-update-service"
+  schedule_expression = "cron(0 2 * * ? *)"
+}
+
+resource "aws_cloudwatch_event_target" "update_service" {
+  rule      = aws_cloudwatch_event_rule.update_service.name
+  target_id = "update-service"
+  arn       = aws_lambda_function.update_service.arn
+}
+
+resource "aws_lambda_permission" "update_service" {
+  statement_id  = "AllowExecutionFromEventBridge"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.update_service.function_name
+  principal     = "events.amazonaws.com"
+  source_arn    = aws_cloudwatch_event_rule.update_service.arn
 }

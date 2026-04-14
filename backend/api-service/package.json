@@ -1,5 +1,5 @@
 {
-  "name": "imseanconroy-headlines-api",
+  "name": "imseanconroy-api-service",
   "version": "1.0.0",
   "main": "index.mjs",
   "scripts": {
