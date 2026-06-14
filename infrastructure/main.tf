@@ -286,7 +286,7 @@ data "aws_iam_policy_document" "update_service_policy" {
   statement {
     effect = "Allow"
     actions = [
-      "s3:GetObject"
+      "s3:PutObject"
     ]
     resources = [
       "${aws_s3_bucket.artifacts.arn}/*"
@@ -329,11 +329,13 @@ resource "aws_lambda_function" "update_service" {
   role          = aws_iam_role.update_service.arn
   s3_bucket     = aws_s3_bucket.artifacts.id
   s3_key        = aws_s3_object.update_service_zip.key
+  timeout       = 45
 
   environment {
     variables = {
       BUCKET_NAME = aws_s3_bucket.artifacts.id
       FILE_KEY    = aws_s3_object.api_payload.key
+      GEMINI_API_KEY = var.gemini_api_key
     }
   }
 }
@@ -342,7 +344,7 @@ resource "aws_lambda_function" "update_service" {
 
 resource "aws_cloudwatch_event_rule" "update_service" {
   name                = "${local.name_prefix}-update-service"
-  schedule_expression = "cron(0 2 * * ? *)"
+  schedule_expression = "cron(0 7 * * ? *)"
 }
 
 resource "aws_cloudwatch_event_target" "update_service" {
