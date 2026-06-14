@@ -45,7 +45,7 @@ Return your response inside a valid JSON markdown block. Use this exact structur
 {
   "outlook": {
     "headlineLines": ["<COMPARATOR>", "<CONNECTOR>"],
-    "date": "${today in format Friday 10th April, 2026}",
+    "date": "${today} in format Friday 10th April, 2026",
     "description": "<Max 25 Single global sentence. summary words.>"
   },
   "reports": [

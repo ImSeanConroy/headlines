@@ -29,9 +29,9 @@ const MainContent = ({
                     </h1>
                     <h1 className="text-3xl lg:text-4xl font-semibold dark:text-white text-zinc-900">
                       <span className="text-zinc-500 dark:text-zinc-400 font-semibold">
-                        {outlook.headlineLines[0]}
+                        {outlook.headlineLines[0].toLowerCase()}
                       </span>{" "}
-                      {outlook.headlineLines[1]} yesterday
+                      {outlook.headlineLines[1].toLowerCase()} yesterday
                     </h1>
                   </div>
                 )}
