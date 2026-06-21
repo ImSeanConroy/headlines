@@ -29,3 +29,7 @@ variable "gemini_api_key" {
   sensitive   = true
 }
 
+variable "domain" {
+  type        = string
+  description = "Domain name for the application"
+}

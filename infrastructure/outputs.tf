@@ -9,7 +9,7 @@ output "AWS_ROLE_ARN" {
 }
 
 output "VITE_API_URL" {
-  value       =  "${aws_apigatewayv2_stage.prod.invoke_url}/headlines"
+  value       =  "${aws_apigatewayv2_stage.default.invoke_url}headlines"
   description = "The invoke URL for the API Gateway"
 }
 

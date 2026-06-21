@@ -51,6 +51,28 @@ resource "aws_s3_bucket_policy" "frontend" {
   policy = data.aws_iam_policy_document.frontend_policy.json
 }
 
+# === AWS Certificate Manager Configuration ===
+
+resource "aws_acm_certificate" "site" {
+  provider          = aws.use1
+  domain_name       = "headlines.${var.domain}"
+  validation_method = "DNS"
+
+  lifecycle {
+    create_before_destroy = true
+  }
+}
+
+resource "aws_acm_certificate" "reports" {
+  provider          = aws.frankfurt
+  domain_name       = "reports.${var.domain}"
+  validation_method = "DNS"
+
+  lifecycle {
+    create_before_destroy = true
+  }
+}
+
 # === CloudFront Origin Access Control ===
 
 resource "aws_cloudfront_origin_access_control" "frontend" {
@@ -66,6 +88,8 @@ resource "aws_cloudfront_distribution" "frontend" {
   enabled             = true
   default_root_object = "index.html"
   comment             = "${local.name_prefix} frontend distribution"
+
+  aliases = ["headlines.imseanconroy.co.uk"]
 
   origin {
     domain_name              = aws_s3_bucket.frontend.bucket_regional_domain_name
@@ -113,7 +137,9 @@ resource "aws_cloudfront_distribution" "frontend" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = aws_acm_certificate.site.arn
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 }
 
@@ -315,9 +341,9 @@ resource "aws_apigatewayv2_route" "headlines" {
   target    = "integrations/${aws_apigatewayv2_integration.api_service.id}"
 }
 
-resource "aws_apigatewayv2_stage" "prod" {
+resource "aws_apigatewayv2_stage" "default" {
   api_id      = aws_apigatewayv2_api.api_service.id
-  name        = "prod"
+  name        = "$default"
   auto_deploy = true
 }
 
@@ -327,6 +353,22 @@ resource "aws_lambda_permission" "api_service" {
   function_name = aws_lambda_function.api_service.arn
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_apigatewayv2_api.api_service.execution_arn}/*/*"
+}
+
+resource "aws_apigatewayv2_domain_name" "api_service" {
+  domain_name = "reports.${var.domain}"
+
+  domain_name_configuration {
+    certificate_arn = aws_acm_certificate.reports.arn
+    endpoint_type   = "REGIONAL"
+    security_policy = "TLS_1_2"
+  }
+}
+
+resource "aws_apigatewayv2_api_mapping" "reports" {
+  api_id      = aws_apigatewayv2_api.api_service.id
+  domain_name = aws_apigatewayv2_domain_name.api_service.id
+  stage       = aws_apigatewayv2_stage.default.name
 }
 
 # === Update Service Lambda Configuration ===
