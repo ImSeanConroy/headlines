@@ -3,7 +3,7 @@ import ErrorSection from "./components/error-section";
 import LoadingSection from "./components/loading-section";
 import ThemeToggle from "./components/theme-toggle";
 import { useDailyReport } from "./hooks/useDailyReport";
-import Footer from "./components/footer";
+import Settings from "./components/settings";
 
 const MainContent = ({
   outlook,
@@ -41,11 +41,14 @@ const MainContent = ({
                   {outlook.description}
                 </p>
               )}
-              <div className="hidden lg:flex pt-6">
+              <div className="hidden lg:flex pt-5 gap-4">
                 <ThemeToggle />
+                <Settings />
               </div>
             </div>
-            <Footer className="hidden lg:flex flex-row flex-wrap gap-5 text-xs text-zinc-500/50 dark:text-zinc-500" />
+            <div className="px-4 hidden text-sm text-zinc-500/50 dark:text-zinc-500 lg:flex flex-col gap-4">
+              <p>Headlines are AI-generated summaries providing a quick overview of significant global developments, but they may omit context or later updates.</p>
+            </div>
           </div>
           <div className="w-full h-full min-h-70 rounded-xl col-span-3 md:[direction:ltr]">
             <div className="flex flex-col gap-3 border border-zinc-200 dark:border-zinc-700 p-4 rounded-3xl shadow-xl">
@@ -60,7 +63,10 @@ const MainContent = ({
             </div>
           </div>
         </div>
-        <Footer className="flex justify-center lg:hidden flex-row flex-wrap gap-6 sm:gap-6 text-xs text-zinc-500/50 dark:text-zinc-500 px-4 pt-4 pb-12" />
+        <div className="flex lg:hidden flex-col pt-5 gap-4 absolute right-6 top-0">
+          <ThemeToggle />
+          <Settings />
+        </div>
       </div>
     </div>
   );
