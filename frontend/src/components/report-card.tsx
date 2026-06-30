@@ -8,7 +8,7 @@ interface ReportProps {
 
 const ReportCard = ({ impact, headline, description }: ReportProps) => {
   return (
-    <div className="border border-zinc-200 dark:border-zinc-700 p-3 rounded-xl  bg-zinc-50 dark:bg-zinc-800/50 shadow-lg">
+    <div className="border border-zinc-200 dark:border-zinc-700 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 shadow-lg">
       <div className="flex flex-row items-center sm:items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="md:text-base font-medium leading-tight dark:text-white">
