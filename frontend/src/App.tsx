@@ -1,9 +1,9 @@
-import ReportCard from "./components/report-card";
-import ErrorSection from "./components/error-section";
-import LoadingSection from "./components/loading-section";
-import ThemeToggle from "./components/theme-toggle";
+import ReportCard from "./components/reports/report-card";
+import ErrorSection from "./components/generic/error-section";
+import LoadingSection from "./components/generic/loading-section";
+import ThemeToggle from "./components/generic/theme-toggle";
 import { useDailyReport } from "./hooks/useDailyReport";
-import Settings from "./components/settings";
+import Settings from "./components/settings/settings";
 
 const MainContent = ({
   outlook,

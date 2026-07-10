@@ -1,6 +1,6 @@
 import React from "react";
 import { IoSunnyOutline, IoMoonOutline } from "react-icons/io5";
-import { useTheme } from "./theme-provider";
+import { useTheme } from "../context/theme-provider";
 
 const ThemeToggle: React.FC = () => {
   const { theme, setTheme } = useTheme();

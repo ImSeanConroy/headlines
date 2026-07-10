@@ -8,15 +8,32 @@ output "AWS_ROLE_ARN" {
   description = "The ARN of the IAM role for GitHub Actions"
 }
 
-output "VITE_API_URL" {
-  value       =  "${aws_apigatewayv2_stage.default.invoke_url}headlines"
-  description = "The invoke URL for the API Gateway"
+output "CLOUDFRONT_URL" {
+  value       = "https://${aws_cloudfront_distribution.frontend.domain_name}"
+  description = "The CloudFront distribution URL"
 }
 
-output "cloudfront_url" {
-  value = "https://${aws_cloudfront_distribution.frontend.domain_name}"
+output "CLOUDFRONT_DISTRIBUTION_ID" {
+  value       = aws_cloudfront_distribution.frontend.id
+  description = "The CloudFront distribution ID"
 }
 
-output "cloudfront_distribution_id" {
-  value = aws_cloudfront_distribution.frontend.id
+output "HEADLINES_DNS_TARGET" {
+  value       = aws_cloudfront_distribution.frontend.domain_name
+  description = "CNAME target for headlines"
+}
+
+output "REPORTS_DNS_TARGET" {
+  value       = aws_apigatewayv2_domain_name.api_service.domain_name_configuration[0].target_domain_name
+  description = "CNAME target for reports"
+}
+
+output "HEADLINES_DOMAIN" {
+  value       = "headlines.${var.domain}"
+  description = "Custom domain for CloudFront frontend"
+}
+
+output "REPORTS_DOMAIN" {
+  value       = "reports.${var.domain}"
+  description = "Custom domain for API Gateway"
 }
