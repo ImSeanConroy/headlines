@@ -16,7 +16,7 @@ const FaqList: React.FC<FaqListProps> = ({ openFaq, onToggle }) => (
             >
                 <button
                     onClick={() => onToggle(index)}
-                    className="flex w-full items-center justify-between p-4 text-left"
+                    className="flex w-full items-center justify-between p-4 text-left cursor-pointer"
                 >
                     <span className="font-medium text-zinc-900 dark:text-white">
                         {faq.question}

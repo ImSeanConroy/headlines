@@ -20,7 +20,7 @@ const ModalHeader: React.FC<ModalHeaderProps> = ({
             {view !== "settings" && (
                 <button
                     onClick={onBack}
-                    className="rounded-lg p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    className="rounded-lg p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
                 >
                     <IoArrowBack className="text-xl text-zinc-500 dark:text-zinc-400" />
                 </button>
@@ -42,7 +42,7 @@ const ModalHeader: React.FC<ModalHeaderProps> = ({
 
         <button
             onClick={onClose}
-            className="rounded-lg p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            className="rounded-lg p-1 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
         >
             <IoClose className="text-2xl text-zinc-500 dark:text-zinc-400" />
         </button>

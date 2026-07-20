@@ -13,7 +13,7 @@ const LegalLinks: React.FC<LegalLinksProps> = ({ onNavigate }) => (
         <section className="mb-6">
             <button
                 onClick={() => onNavigate("faq")}
-                className="flex w-full items-center justify-between rounded-xl border border-zinc-200 p-4 transition hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                className="flex w-full items-center justify-between rounded-xl border border-zinc-200 p-4 transition hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800 cursor-pointer"
             >
                 <div className="text-left">
                     <p className="font-medium text-zinc-900 dark:text-white">
@@ -39,7 +39,7 @@ const LegalLinks: React.FC<LegalLinksProps> = ({ onNavigate }) => (
                     <button
                         key={link.label}
                         onClick={() => onNavigate(link.view)}
-                        className={`flex w-full items-center justify-between p-4 text-left transition hover:bg-zinc-50 dark:hover:bg-zinc-800 ${
+                        className={`flex w-full items-center justify-between p-4 text-left transition hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer ${
                             index !== links.length - 1
                                 ? "border-b border-zinc-200 dark:border-zinc-700"
                                 : ""
