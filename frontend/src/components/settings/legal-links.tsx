@@ -39,16 +39,14 @@ const LegalLinks: React.FC<LegalLinksProps> = ({ onNavigate }) => (
                     <button
                         key={link.label}
                         onClick={() => onNavigate(link.view)}
-                        className={`flex w-full items-center justify-between p-4 text-left transition hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer ${
-                            index !== links.length - 1
+                        className={`flex w-full items-center justify-between p-4 text-left transition hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer ${index !== links.length - 1
                                 ? "border-b border-zinc-200 dark:border-zinc-700"
                                 : ""
-                        }`}
+                            }`}
                     >
                         <span className="text-zinc-800 dark:text-zinc-200">
                             {link.label}
                         </span>
-
                         <IoChevronForward className="text-zinc-500 dark:text-zinc-400" />
                     </button>
                 ))}

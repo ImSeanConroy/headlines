@@ -4,6 +4,9 @@ import LoadingSection from "./components/generic/loading-section";
 import ThemeToggle from "./components/generic/theme-toggle";
 import { useDailyReport } from "./hooks/useDailyReport";
 import Settings from "./components/settings/settings";
+import { useCookieConsent } from "./components/context/cookie-provider";
+import { useEffect } from "react";
+import ReactGA from "react-ga4";
 
 const MainContent = ({
   outlook,
@@ -74,6 +77,14 @@ const MainContent = ({
 
 const App = () => {
   const { isLoading, isError, outlook, reports, fetchData } = useDailyReport();
+  const { consent } = useCookieConsent();
+
+  useEffect(() => {
+    if (consent === "accepted") {
+      ReactGA.initialize("G-JSZ9XXNXGY");
+      ReactGA.send({ hitType: "pageview", page: window.location.pathname });
+    }
+  }, [consent]);
 
   if (isLoading) {
     return <LoadingSection />;
