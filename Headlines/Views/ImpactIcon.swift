@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ImpactIcon: View {
     let impact: Impact
+    var size: CGFloat = 24
 
     var body: some View {
         ZStack {
@@ -18,10 +19,10 @@ struct ImpactIcon: View {
                     RoundedRectangle(cornerRadius: 8)
                         .stroke(impact.iconBorder, lineWidth: 0.5)
                 )
-                .frame(width: 28, height: 28)
+                .frame(width: size, height: size)
 
             Image(systemName: impact.iconName)
-                .font(.system(size: 14, weight: .regular))
+                .font(.system(size: size * 0.5, weight: .regular))
                 .foregroundStyle(impact.iconColor)
         }
     }

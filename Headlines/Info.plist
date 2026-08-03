@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
 	<key>API_BASE_URL</key>
-	<string>https://6p0hrz0jkd.execute-api.eu-central-1.amazonaws.com/prod/headlines</string>
+	<string>https://reports.imseanconroy.co.uk/headlines</string>
 </dict>
 </plist>
