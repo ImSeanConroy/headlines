@@ -8,6 +8,8 @@ import { useCookieConsent } from "./components/context/cookie-provider";
 import { useEffect } from "react";
 import ReactGA from "react-ga4";
 
+const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
+
 const MainContent = ({
   outlook,
   reports,
@@ -80,8 +82,8 @@ const App = () => {
   const { consent } = useCookieConsent();
 
   useEffect(() => {
-    if (consent === "accepted") {
-      ReactGA.initialize("G-JSZ9XXNXGY");
+    if (consent === "accepted" && GA_MEASUREMENT_ID) {
+      ReactGA.initialize(GA_MEASUREMENT_ID);
       ReactGA.send({ hitType: "pageview", page: window.location.pathname });
     }
   }, [consent]);

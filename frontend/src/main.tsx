@@ -9,7 +9,7 @@ import CookieConsentBanner from "./components/generic/cookie-consent-banner.tsx"
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <CookieProvider>
-      <ThemeProvider defaultTheme="light" storageKey="headlines-theme">
+      <ThemeProvider defaultTheme="dark" storageKey="headlines-theme">
         <App />
         <CookieConsentBanner />
       </ThemeProvider>
