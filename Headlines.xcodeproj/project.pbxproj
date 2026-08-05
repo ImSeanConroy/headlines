@@ -54,9 +54,10 @@
 		320E5A39302118FB004C686F /* Exceptions for "Headlines" folder in "HeadlinesWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Models/Models.swift,
-				Networking/FeedService.swift,
-				Views/ImpactIcon.swift,
+				Features/Report/Models/Models.swift,
+				Features/Report/Networking/FeedService.swift,
+				Features/Report/Views/Components/ImpactIcon.swift,
+				Resources/Assets.xcassets,
 			);
 			target = 320E5A25302118EE004C686F /* HeadlinesWidgetExtension */;
 		};
