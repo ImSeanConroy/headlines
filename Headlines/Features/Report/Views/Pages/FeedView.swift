@@ -28,7 +28,7 @@ struct FeedView: View {
             }
 
         case .loaded(let feed):
-            FeedContentView(feed: feed) {
+            FeedContentView(feed: feed, nextRefreshDate: viewModel.nextRefreshDate) {
                 Task { await viewModel.loadFeed() }
             }
         }
@@ -39,6 +39,7 @@ struct FeedView: View {
 
 private struct FeedContentView: View {
     let feed: FeedResponse
+    let nextRefreshDate: Date
     let onRefresh: () -> Void
 
     // Detect iPad / large screen for side-by-side layout
@@ -47,18 +48,25 @@ private struct FeedContentView: View {
     var body: some View {
         Group {
             if sizeClass == .regular {
-                HStack(alignment: .top, spacing: 32) {
-                    OutlookHeaderView(outlook: feed.outlook)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .leading, spacing: 16) {
+                    HStack {
+                        Spacer()
+                        RefreshCountdownBadge(nextRefreshDate: nextRefreshDate)
+                    }
 
-                    ReportsListView(reports: feed.reports, onRefresh: onRefresh)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    HStack(alignment: .top, spacing: 32) {
+                        OutlookHeaderView(outlook: feed.outlook)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+
+                        ReportsListView(reports: feed.reports, onRefresh: onRefresh)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 24)
                 .iPadReadableContent(maxWidth: 1120)
             } else {
-                FeedPagerView(feed: feed, onRefresh: onRefresh)
+                FeedPagerView(feed: feed, nextRefreshDate: nextRefreshDate, onRefresh: onRefresh)
             }
         }
     }
@@ -68,6 +76,7 @@ private struct FeedContentView: View {
 
 private struct FeedPagerView: View {
     let feed: FeedResponse
+    let nextRefreshDate: Date
     let onRefresh: () -> Void
 
     @State private var currentPage = 0
@@ -83,10 +92,13 @@ private struct FeedPagerView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            PageIndicator(current: currentPage, total: 3)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 20)
-                .padding(.top, 24)
+            HStack(alignment: .center) {
+                PageIndicator(current: currentPage, total: 3)
+                Spacer()
+                RefreshCountdownBadge(nextRefreshDate: nextRefreshDate)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 24)
 
             TabView(selection: $currentPage) {
                 pageScrollView {
@@ -107,7 +119,7 @@ private struct FeedPagerView: View {
                     VStack(alignment: .leading, spacing: 20) {
                         ReportsListView(reports: firstThree, onRefresh: onRefresh)
 
-                        splitActionRow(leadingRatio: 0.5) {
+                        splitActionRow(leadingRatio: 0.4) {
                             pagerActionButton(title: "Back", leadingIcon: "chevron.left") {
                                 withAnimation(.easeInOut(duration: 0.2)) {
                                     currentPage = 0
@@ -225,6 +237,55 @@ private struct FeedPagerView: View {
             }
         }
         .frame(height: 48)
+    }
+}
+
+private struct RefreshCountdownBadge: View {
+    let nextRefreshDate: Date
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let remaining = remainingInterval(at: context.date)
+
+            HStack(spacing: 6) {
+                Image(systemName: "clock")
+                Text(format(remaining))
+                    .monospacedDigit()
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(.background)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color(.gray).opacity(0.35), lineWidth: 0.5)
+            )
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Next refresh in \(accessibilityText(for: remaining))")
+        }
+    }
+
+    private func remainingInterval(at now: Date) -> TimeInterval {
+        let target = nextRefreshDate > now ? nextRefreshDate : FeedService.nextRefreshDate(from: now)
+        return max(0, target.timeIntervalSince(now))
+    }
+
+    private func format(_ interval: TimeInterval) -> String {
+        let totalSeconds = max(Int(interval), 0)
+        let hours = totalSeconds / 3600
+        let minutes = (totalSeconds % 3600) / 60
+        let seconds = totalSeconds % 60
+        return String(format: "%02d:%02d:%02d", hours, minutes, seconds)
+    }
+
+    private func accessibilityText(for interval: TimeInterval) -> String {
+        let totalSeconds = max(Int(interval), 0)
+        let hours = totalSeconds / 3600
+        let minutes = (totalSeconds % 3600) / 60
+        let seconds = totalSeconds % 60
+        return "\(hours) hours, \(minutes) minutes, \(seconds) seconds"
     }
 }
 
