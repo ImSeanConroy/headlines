@@ -10,6 +10,7 @@ import SwiftData
 
 @main
 struct HeadlinesApp: App {
+    
     @AppStorage("hasOnboarded") private var hasOnboarded = false
     @AppStorage("useSystemTheme") private var useSystemTheme = false
     
@@ -17,13 +18,14 @@ struct HeadlinesApp: App {
         WindowGroup {
             Group {
                 if hasOnboarded {
-                    FeedView()
+                    ReportPage()
                 } else {
                     OnboardingView {
                         hasOnboarded = true
                     }
                 }
             }
+            .background(Color("Background"))
             .preferredColorScheme(useSystemTheme ? nil : ColorScheme.dark)
         }
     }

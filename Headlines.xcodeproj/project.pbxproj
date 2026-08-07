@@ -7,18 +7,28 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		320E5A27302118EE004C686F /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 320E5A0C3021189F004C686F /* WidgetKit.framework */; };
-		320E5A28302118EE004C686F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 320E5A0E302118A0004C686F /* SwiftUI.framework */; };
-		320E5A33302118F0004C686F /* HeadlinesWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 320E5A26302118EE004C686F /* HeadlinesWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		323651D03025E0F20005A7CC /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 320E5A0C3021189F004C686F /* WidgetKit.framework */; };
+		323651D13025E0F20005A7CC /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 320E5A0E302118A0004C686F /* SwiftUI.framework */; };
+		323651DC3025E0F40005A7CC /* HeadlinesOutlookWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 323651CF3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		323652023025E3420005A7CC /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 320E5A0C3021189F004C686F /* WidgetKit.framework */; };
+		323652033025E3420005A7CC /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 320E5A0E302118A0004C686F /* SwiftUI.framework */; };
+		3236520E3025E3430005A7CC /* HeadlinesReportWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 323652013025E3420005A7CC /* HeadlinesReportWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		320E5A31302118F0004C686F /* PBXContainerItemProxy */ = {
+		323651DA3025E0F40005A7CC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = EEFB63442F8C1ECF004B258B /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 320E5A25302118EE004C686F;
-			remoteInfo = HeadlinesWidgetExtension;
+			remoteGlobalIDString = 323651CE3025E0F20005A7CC;
+			remoteInfo = HeadlinesOutlookWidgetExtension;
+		};
+		3236520C3025E3430005A7CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EEFB63442F8C1ECF004B258B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 323652003025E3420005A7CC;
+			remoteInfo = HeadlinesReportWidgetExtension;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -29,7 +39,8 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				320E5A33302118F0004C686F /* HeadlinesWidgetExtension.appex in Embed Foundation Extensions */,
+				323651DC3025E0F40005A7CC /* HeadlinesOutlookWidgetExtension.appex in Embed Foundation Extensions */,
+				3236520E3025E3430005A7CC /* HeadlinesReportWidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -39,27 +50,61 @@
 /* Begin PBXFileReference section */
 		320E5A0C3021189F004C686F /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		320E5A0E302118A0004C686F /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		320E5A26302118EE004C686F /* HeadlinesWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HeadlinesWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		323651CF3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HeadlinesOutlookWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		323652013025E3420005A7CC /* HeadlinesReportWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HeadlinesReportWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		EEFB634C2F8C1ECF004B258B /* Headlines.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Headlines.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		320E5A37302118F0004C686F /* Exceptions for "HeadlinesWidget" folder in "HeadlinesWidgetExtension" target */ = {
+		323651E03025E0F40005A7CC /* Exceptions for "HeadlinesOutlookWidget" folder in "HeadlinesOutlookWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = 320E5A25302118EE004C686F /* HeadlinesWidgetExtension */;
+			target = 323651CE3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension */;
 		};
-		320E5A39302118FB004C686F /* Exceptions for "Headlines" folder in "HeadlinesWidgetExtension" target */ = {
+		323651F53025E1BA0005A7CC /* Exceptions for "Headlines" folder in "HeadlinesOutlookWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Features/Report/Models/Models.swift,
+				Features/Report/Models/FeedResponse.swift,
+				Features/Report/Models/FeedState.swift,
+				Features/Report/Models/Impact.swift,
+				Features/Report/Models/Outlook.swift,
+				Features/Report/Models/Report.swift,
 				Features/Report/Networking/FeedService.swift,
 				Features/Report/Views/Components/ImpactIcon.swift,
 				Resources/Assets.xcassets,
 			);
-			target = 320E5A25302118EE004C686F /* HeadlinesWidgetExtension */;
+			target = 323651CE3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension */;
+		};
+		323652123025E3430005A7CC /* Exceptions for "HeadlinesReportWidget" folder in "HeadlinesReportWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */;
+		};
+		323652283025E3B20005A7CC /* Exceptions for "HeadlinesOutlookWidget" folder in "HeadlinesReportWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/HeadlineEntry.swift,
+				Views/ErrorWidgetView.swift,
+			);
+			target = 323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */;
+		};
+		3236522B3025E3BD0005A7CC /* Exceptions for "Headlines" folder in "HeadlinesReportWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Features/Report/Models/FeedResponse.swift,
+				Features/Report/Models/FeedState.swift,
+				Features/Report/Models/Impact.swift,
+				Features/Report/Models/Outlook.swift,
+				Features/Report/Models/Report.swift,
+				Features/Report/Networking/FeedService.swift,
+				Features/Report/Views/Components/ImpactIcon.swift,
+				Resources/Assets.xcassets,
+			);
+			target = 323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */;
 		};
 		EED833892F8C3F980085ADF1 /* Exceptions for "Headlines" folder in "Headlines" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -71,19 +116,29 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		320E5A29302118EE004C686F /* HeadlinesWidget */ = {
+		323651D23025E0F20005A7CC /* HeadlinesOutlookWidget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				320E5A37302118F0004C686F /* Exceptions for "HeadlinesWidget" folder in "HeadlinesWidgetExtension" target */,
+				323651E03025E0F40005A7CC /* Exceptions for "HeadlinesOutlookWidget" folder in "HeadlinesOutlookWidgetExtension" target */,
+				323652283025E3B20005A7CC /* Exceptions for "HeadlinesOutlookWidget" folder in "HeadlinesReportWidgetExtension" target */,
 			);
-			path = HeadlinesWidget;
+			path = HeadlinesOutlookWidget;
+			sourceTree = "<group>";
+		};
+		323652043025E3420005A7CC /* HeadlinesReportWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				323652123025E3430005A7CC /* Exceptions for "HeadlinesReportWidget" folder in "HeadlinesReportWidgetExtension" target */,
+			);
+			path = HeadlinesReportWidget;
 			sourceTree = "<group>";
 		};
 		EEFB634E2F8C1ECF004B258B /* Headlines */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				EED833892F8C3F980085ADF1 /* Exceptions for "Headlines" folder in "Headlines" target */,
-				320E5A39302118FB004C686F /* Exceptions for "Headlines" folder in "HeadlinesWidgetExtension" target */,
+				323651F53025E1BA0005A7CC /* Exceptions for "Headlines" folder in "HeadlinesOutlookWidgetExtension" target */,
+				3236522B3025E3BD0005A7CC /* Exceptions for "Headlines" folder in "HeadlinesReportWidgetExtension" target */,
 			);
 			path = Headlines;
 			sourceTree = "<group>";
@@ -91,12 +146,21 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		320E5A23302118EE004C686F /* Frameworks */ = {
+		323651CC3025E0F20005A7CC /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				320E5A28302118EE004C686F /* SwiftUI.framework in Frameworks */,
-				320E5A27302118EE004C686F /* WidgetKit.framework in Frameworks */,
+				323651D13025E0F20005A7CC /* SwiftUI.framework in Frameworks */,
+				323651D03025E0F20005A7CC /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		323651FE3025E3420005A7CC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				323652033025E3420005A7CC /* SwiftUI.framework in Frameworks */,
+				323652023025E3420005A7CC /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -123,7 +187,8 @@
 			isa = PBXGroup;
 			children = (
 				EEFB634E2F8C1ECF004B258B /* Headlines */,
-				320E5A29302118EE004C686F /* HeadlinesWidget */,
+				323651D23025E0F20005A7CC /* HeadlinesOutlookWidget */,
+				323652043025E3420005A7CC /* HeadlinesReportWidget */,
 				320E5A0B3021189F004C686F /* Frameworks */,
 				EEFB634D2F8C1ECF004B258B /* Products */,
 			);
@@ -133,7 +198,8 @@
 			isa = PBXGroup;
 			children = (
 				EEFB634C2F8C1ECF004B258B /* Headlines.app */,
-				320E5A26302118EE004C686F /* HeadlinesWidgetExtension.appex */,
+				323651CF3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension.appex */,
+				323652013025E3420005A7CC /* HeadlinesReportWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -141,26 +207,48 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		320E5A25302118EE004C686F /* HeadlinesWidgetExtension */ = {
+		323651CE3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 320E5A34302118F0004C686F /* Build configuration list for PBXNativeTarget "HeadlinesWidgetExtension" */;
+			buildConfigurationList = 323651DD3025E0F40005A7CC /* Build configuration list for PBXNativeTarget "HeadlinesOutlookWidgetExtension" */;
 			buildPhases = (
-				320E5A22302118EE004C686F /* Sources */,
-				320E5A23302118EE004C686F /* Frameworks */,
-				320E5A24302118EE004C686F /* Resources */,
+				323651CB3025E0F20005A7CC /* Sources */,
+				323651CC3025E0F20005A7CC /* Frameworks */,
+				323651CD3025E0F20005A7CC /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				320E5A29302118EE004C686F /* HeadlinesWidget */,
+				323651D23025E0F20005A7CC /* HeadlinesOutlookWidget */,
 			);
-			name = HeadlinesWidgetExtension;
+			name = HeadlinesOutlookWidgetExtension;
 			packageProductDependencies = (
 			);
-			productName = HeadlinesWidgetExtension;
-			productReference = 320E5A26302118EE004C686F /* HeadlinesWidgetExtension.appex */;
+			productName = HeadlinesOutlookWidgetExtension;
+			productReference = 323651CF3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3236520F3025E3430005A7CC /* Build configuration list for PBXNativeTarget "HeadlinesReportWidgetExtension" */;
+			buildPhases = (
+				323651FD3025E3420005A7CC /* Sources */,
+				323651FE3025E3420005A7CC /* Frameworks */,
+				323651FF3025E3420005A7CC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				323652043025E3420005A7CC /* HeadlinesReportWidget */,
+			);
+			name = HeadlinesReportWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = HeadlinesReportWidgetExtension;
+			productReference = 323652013025E3420005A7CC /* HeadlinesReportWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 		EEFB634B2F8C1ECF004B258B /* Headlines */ = {
@@ -175,7 +263,8 @@
 			buildRules = (
 			);
 			dependencies = (
-				320E5A32302118F0004C686F /* PBXTargetDependency */,
+				323651DB3025E0F40005A7CC /* PBXTargetDependency */,
+				3236520D3025E3430005A7CC /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				EEFB634E2F8C1ECF004B258B /* Headlines */,
@@ -197,7 +286,10 @@
 				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 2640;
 				TargetAttributes = {
-					320E5A25302118EE004C686F = {
+					323651CE3025E0F20005A7CC = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					323652003025E3420005A7CC = {
 						CreatedOnToolsVersion = 26.6;
 					};
 					EEFB634B2F8C1ECF004B258B = {
@@ -220,13 +312,21 @@
 			projectRoot = "";
 			targets = (
 				EEFB634B2F8C1ECF004B258B /* Headlines */,
-				320E5A25302118EE004C686F /* HeadlinesWidgetExtension */,
+				323651CE3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension */,
+				323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		320E5A24302118EE004C686F /* Resources */ = {
+		323651CD3025E0F20005A7CC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		323651FF3025E3420005A7CC /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -243,7 +343,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		320E5A22302118EE004C686F /* Sources */ = {
+		323651CB3025E0F20005A7CC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		323651FD3025E3420005A7CC /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -260,15 +367,20 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		320E5A32302118F0004C686F /* PBXTargetDependency */ = {
+		323651DB3025E0F40005A7CC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 320E5A25302118EE004C686F /* HeadlinesWidgetExtension */;
-			targetProxy = 320E5A31302118F0004C686F /* PBXContainerItemProxy */;
+			target = 323651CE3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension */;
+			targetProxy = 323651DA3025E0F40005A7CC /* PBXContainerItemProxy */;
+		};
+		3236520D3025E3430005A7CC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */;
+			targetProxy = 3236520C3025E3430005A7CC /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		320E5A35302118F0004C686F /* Debug */ = {
+		323651DE3025E0F40005A7CC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -277,8 +389,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 28PW3Z7VAA;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = HeadlinesWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HeadlinesWidget;
+				INFOPLIST_FILE = HeadlinesOutlookWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HeadlinesOutlookWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -287,7 +399,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines.HeadlinesWidget;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines.HeadlinesOutlookWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -299,7 +411,7 @@
 			};
 			name = Debug;
 		};
-		320E5A36302118F0004C686F /* Release */ = {
+		323651DF3025E0F40005A7CC /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -308,8 +420,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 28PW3Z7VAA;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = HeadlinesWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HeadlinesWidget;
+				INFOPLIST_FILE = HeadlinesOutlookWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HeadlinesOutlookWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -318,7 +430,69 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines.HeadlinesWidget;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines.HeadlinesOutlookWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		323652103025E3430005A7CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 28PW3Z7VAA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HeadlinesReportWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HeadlinesReportWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines.HeadlinesReportWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		323652113025E3430005A7CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 28PW3Z7VAA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HeadlinesReportWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HeadlinesReportWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines.HeadlinesReportWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -526,11 +700,20 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		320E5A34302118F0004C686F /* Build configuration list for PBXNativeTarget "HeadlinesWidgetExtension" */ = {
+		323651DD3025E0F40005A7CC /* Build configuration list for PBXNativeTarget "HeadlinesOutlookWidgetExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				320E5A35302118F0004C686F /* Debug */,
-				320E5A36302118F0004C686F /* Release */,
+				323651DE3025E0F40005A7CC /* Debug */,
+				323651DF3025E0F40005A7CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3236520F3025E3430005A7CC /* Build configuration list for PBXNativeTarget "HeadlinesReportWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				323652103025E3430005A7CC /* Debug */,
+				323652113025E3430005A7CC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

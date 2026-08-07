@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct OutlookHeaderView: View {
+    
     let outlook: Outlook
 
     var body: some View {
@@ -35,10 +36,6 @@ struct OutlookHeaderView: View {
 }
 
 #Preview {
-    OutlookHeaderView(outlook: Outlook(
-        headlineLines: ["worse", "than"],
-        date: "Friday 10th April, 2026",
-        description: "Markets remain steady while geopolitical tensions and macroeconomic signals continue to shape investor sentiment."
-    ))
-    .padding()
+    OutlookHeaderView(outlook: .sample)
+        .padding()
 }
