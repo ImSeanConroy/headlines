@@ -10,6 +10,7 @@ import SwiftUI
 // MARK: - Scroll container
 
 struct ActionScrollView<Content: View>: View {
+    
     let onRefresh: () -> Void
     @ViewBuilder let content: () -> Content
 
@@ -70,6 +71,7 @@ struct ActionButton: View {
 // MARK: - Proportional two-button row
 
 struct SplitActionRow<Leading: View, Trailing: View>: View {
+    
     let leadingRatio: CGFloat
     @ViewBuilder let leading: () -> Leading
     @ViewBuilder let trailing: () -> Trailing

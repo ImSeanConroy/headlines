@@ -22,7 +22,7 @@ struct FeedView: View {
                     VStack(alignment: .leading, spacing: 24) {
                         OutlookHeaderView(outlook: feed.outlook)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                        RefreshCountdownBadge()
+                        CountdownTimer()
                     }
 
                     ReportsListView(reports: feed.reports, onRefresh: onRefresh)

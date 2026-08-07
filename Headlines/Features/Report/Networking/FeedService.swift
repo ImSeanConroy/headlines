@@ -8,47 +8,35 @@
 import Foundation
 
 struct FeedService {
+    
     private let url = URL(
         string: Bundle.main.object(forInfoDictionaryKey: "API_BASE_URL") as! String
     )!
 
-    private let cacheKey = "feedCacheEntry"
+    private let cacheKey = "reportCacheEntry"
 
     private struct FeedCacheEntry: Codable {
         let feed: FeedResponse
         let fetchedAt: Date
     }
-    
+
     static func nextRefreshDate(from referenceDate: Date) -> Date {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
 
-        let todayRefresh = calendar.date(
-            bySettingHour: 7,
-            minute: 0,
-            second: 0,
-            of: referenceDate
-        )!
-
-        if referenceDate < todayRefresh {
-            return todayRefresh
-        }
-
-        return calendar.date(byAdding: .day, value: 1, to: todayRefresh)!
+        let refresh = calendar.date(bySettingHour: 7, minute: 0, second: 0, of: referenceDate)!
+        return referenceDate < refresh ? refresh : calendar.date(byAdding: .day, value: 1, to: refresh)!
     }
 
     func currentNextRefreshDate() -> Date {
-        if let cached = loadCachedFeed() {
-            return Self.nextRefreshDate(from: cached.fetchedAt)
-        }
-
-        return Self.nextRefreshDate(from: Date())
+        Self.nextRefreshDate(from: loadCachedFeed()?.fetchedAt ?? Date())
     }
 
     func fetchFeed() async throws -> FeedResponse {
         let now = Date()
+        let cached = loadCachedFeed()
 
-        if let cached = loadCachedFeed(), shouldUseCachedFeed(cached, at: now) {
+        if let cached, now < Self.nextRefreshDate(from: cached.fetchedAt) {
             return cached.feed
         }
 
@@ -58,10 +46,9 @@ struct FeedService {
             return freshFeed
         } catch {
             // Fall back to stale cache when network fails.
-            if let cached = loadCachedFeed() {
+            if let cached {
                 return cached.feed
             }
-
             throw error
         }
     }
@@ -77,24 +64,13 @@ struct FeedService {
         return try JSONDecoder().decode(FeedResponse.self, from: data)
     }
 
-    private func shouldUseCachedFeed(_ cached: FeedCacheEntry, at now: Date) -> Bool {
-        now < Self.nextRefreshDate(from: cached.fetchedAt)
-    }
-
     private func loadCachedFeed() -> FeedCacheEntry? {
-        guard let data = UserDefaults.standard.data(forKey: cacheKey) else {
-            return nil
-        }
-
+        guard let data = UserDefaults.standard.data(forKey: cacheKey) else { return nil }
         return try? JSONDecoder().decode(FeedCacheEntry.self, from: data)
     }
 
     private func saveCachedFeed(_ feed: FeedResponse, fetchedAt: Date) {
-        let entry = FeedCacheEntry(feed: feed, fetchedAt: fetchedAt)
-        guard let data = try? JSONEncoder().encode(entry) else {
-            return
-        }
-
+        guard let data = try? JSONEncoder().encode(FeedCacheEntry(feed: feed, fetchedAt: fetchedAt)) else { return }
         UserDefaults.standard.set(data, forKey: cacheKey)
     }
 }

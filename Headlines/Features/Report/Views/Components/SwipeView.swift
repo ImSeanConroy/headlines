@@ -23,7 +23,7 @@ struct SwipeView: View {
             HStack(alignment: .center) {
                 PageIndicator(current: currentPage, total: 3)
                 Spacer()
-                RefreshCountdownBadge()
+                CountdownTimer()
             }
             .padding(.horizontal, 20)
             .padding(.top, 24)
