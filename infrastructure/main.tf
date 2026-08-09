@@ -6,6 +6,7 @@ data "aws_region" "current" {}
 
 resource "aws_s3_bucket" "frontend" {
   bucket = "${local.name_prefix}-frontend"
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_versioning" "frontend" {
@@ -207,6 +208,7 @@ resource "aws_iam_role_policy_attachment" "github_actions_attachment" {
 
 resource "aws_s3_bucket" "artifacts" {
   bucket = "${local.name_prefix}-artifacts"
+  force_destroy = true
 }
 
 resource "aws_s3_bucket_versioning" "artifacts" {

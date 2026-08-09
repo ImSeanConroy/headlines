@@ -116,7 +116,16 @@ export const handler = async (event, context) => {
   }
 
   const data = JSON.parse(match[1]);
+
   const now = new Date();
+  const date = now.toISOString().split("T")[0];
+
+  await s3.send(new PutObjectCommand({
+    Bucket: process.env.BUCKET_NAME,
+    Key: `report-${date}.json`,
+    Body: JSON.stringify(data, null, 2),
+    ContentType: "application/json"
+  }));
 
   await s3.send(new PutObjectCommand({
     Bucket: process.env.BUCKET_NAME,
