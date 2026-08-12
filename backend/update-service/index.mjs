@@ -2,10 +2,17 @@ import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import { GoogleGenAI } from "@google/genai";
 
 const s3 = new S3Client({});
-const today = new Date().toISOString().split("T")[0];
 
-const prompt = `You are a global news curation editor building a daily executive news dashboard for busy professionals who do not pay close attention to daily news cycle minutiae. The goal is to provide a highly accessible, clear summary of the most prominent, culturally impactful, and significant global news stories.
-Today's date: ${today}
+const now = new Date();
+const today = now.toLocaleDateString("en-GB", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC"
+}).replace(",", "");
+
+const prompt = `Today's date: ${today}
 
 STEP 1: RESEARCH & ANALYSIS (INTERNAL MONOLOGUE)
 Before generating any JSON, you must search the web for real-world news events from the past 24 hours.
@@ -19,8 +26,18 @@ ACCESSIBILITY & IMPACT PRIORITIZATION: Prioritize massive, universally relevant 
 OPERATIONAL INDEPENDENCE RULE: Every report must feature a completely different, standalone incident. You CANNOT include multiple updates, angles, or reactions regarding the same overarching flashpoint or crisis.
 
 COMPONENT & STRUCTURAL RULES
-OUTLOOK HEADLINE RULES: The headlineLines array must contain exactly 2 items: ["<COMPARATOR>", "<CONNECTOR>"].
-COMPARATOR must be exactly one of: improved | better | stronger | higher | elevated | enhanced | more positive | more favorable | worse | weaker | lower | reduced | diminished | more negative | less favorable | unchanged | similar | stable | consistent | steady | heightened | intensified | amplified | softened | muted | slightly improved | moderately worse | significantly heightened | sharply lower | marginally better | notably elevated
+OUTLOOK HEADLINE RULES: 
+The headlineLines array must contain exactly 2 items: ["<COMPARATOR>", "<CONNECTOR>"].
+
+COMPARATOR DYNAMIC SELECTION (DO NOT DEFAULT TO "HEIGHTENED"):
+Evaluate the overall global news sentiment of today's top 6 stories relative to yesterday:
+- If the dominant stories are predominantly optimistic/constructive (market rallies, peace progress, scientific breakthroughs), use positive terms: improved | better | stronger | higher | enhanced | more positive | more favorable
+- If the dominant stories are mixed, steady, or incremental, use neutral terms: unchanged | stable | consistent | steady | muted | similar
+- If tension, risk, or conflict is the primary narrative, use tension terms: elevated | heightened | intensified | amplified
+- If downturns or negative developments dominate, use negative terms: worse | weaker | lower | reduced | diminished | more negative | less favorable
+
+You MUST dynamically determine which comparator best fits today's news mix. Do NOT default to "heightened" unless today's news is demonstrably more tense/critical than standard baseline days.
+
 CONNECTOR must be exactly one of: compared to | relative to | versus | in comparison to | than | from | since | when compared with
 
 DESCRIPTION RULES:
@@ -35,12 +52,12 @@ The impact field must be evaluated strictly based on the following classificatio
   * History-making market events that rewrite public market capitalization scales (e.g., a massive $75B SpaceX IPO).
 
 - Use "medium" for high-profile national legal updates, major regional military shifts, or massive premier cultural milestones:
-  * National-level judicial sentencing of former heads of state (e.g., President Yoon's 30-year sentence).
-  * Major tactical operational field updates or regional military evacuation mandates in conflict zones (e.g., Southern Lebanon evacuations).
-  * Premier international sporting tournaments and massive global cultural events (e.g., the FIFA World Cup kickoff).
+  * National-level judicial sentencing of former heads of state.
+  * Major tactical operational field updates or regional military evacuation mandates in conflict zones.
+  * Premier international sporting tournaments and massive global cultural events.
 
 - Use "low" for localized civic disruptions, municipal developments, or single-day public actions:
-  * Local civil disobedience, high-profile protest actions, and city-level activist arrests (e.g., environmental demonstrations blockading a London court).
+  * Local civil disobedience, high-profile protest actions, and city-level activist arrests.
 
 NO REPETITION: Ensure zero linguistic or factual overlap across different reports.
 
@@ -103,6 +120,7 @@ export const handler = async (event, context) => {
     model: "gemini-2.5-flash",
     contents: prompt,
     config: {
+      systemInstruction: "You are a global news curation editor building a daily executive news dashboard for busy professionals who do not pay close attention to daily news cycle minutiae. The goal is to provide a highly accessible, clear summary of the most prominent, culturally impactful, and significant global news stories.",
       tools: [{ googleSearch: {} }]
     }
   });
@@ -117,19 +135,16 @@ export const handler = async (event, context) => {
 
   const data = JSON.parse(match[1]);
 
-  const now = new Date();
-  const date = now.toISOString().split("T")[0];
-
   await s3.send(new PutObjectCommand({
     Bucket: process.env.BUCKET_NAME,
-    Key: `report-${date}.json`,
+    Key: process.env.FILE_KEY,
     Body: JSON.stringify(data, null, 2),
     ContentType: "application/json"
   }));
 
   await s3.send(new PutObjectCommand({
     Bucket: process.env.BUCKET_NAME,
-    Key: process.env.FILE_KEY,
+    Key: `report-${now.toISOString().split("T")[0]}.json`,
     Body: JSON.stringify(data, null, 2),
     ContentType: "application/json"
   }));
