@@ -443,6 +443,12 @@ resource "aws_lambda_function" "update_service" {
   }
 }
 
+resource "aws_lambda_function_event_invoke_config" "update_service" {
+  function_name          = aws_lambda_function.update_service.function_name
+  maximum_retry_attempts = 2
+  maximum_event_age_in_seconds = 3600
+}
+
 # === Event Bridge Configuration ===
 
 resource "aws_cloudwatch_event_rule" "update_service" {
