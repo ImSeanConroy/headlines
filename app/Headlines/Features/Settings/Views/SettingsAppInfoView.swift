@@ -14,13 +14,30 @@ struct SettingsAppInfoView: View {
             SectionLabelView(text: "App Information")
 
             VStack(spacing: 0) {
-                SettingsRowView(label: "Compatibility", value: "iPhone & iPad")
+                SettingsRowView(
+                    label: "Compatibility",
+                    value: "iPhone & iPad"
+                )
                 Divider().padding(.vertical, 10)
-                SettingsRowView(label: "Developer", value: "Sean Conroy")
+                
+                SettingsRowView(
+                    label: "Developer",
+                    value: "Sean Conroy"
+                )
                 Divider().padding(.vertical, 10)
-                SettingsLinkRowView(label: "Website", title: "imseanconroy.co.uk", url: "https://imseanconroy.co.uk")
+                
+                SettingsLinkRowView(
+                    label: "Website",
+                    title: "headlines.imseanconroy.co.uk",
+                    url: "https://headlines.imseanconroy.co.uk"
+                )
                 Divider().padding(.vertical, 10)
-                SettingsRowView(label: "Version", value: "\(versionText) (\(buildText))", mono: true)
+                
+                SettingsRowView(
+                    label: "Version",
+                    value: "\(versionText) (\(buildText))",
+                    mono: true
+                )
             }
             .innerCard()
         }
