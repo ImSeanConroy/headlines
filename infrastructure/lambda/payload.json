@@ -34,12 +34,6 @@
       "headline": "Wildfires Rage Across California",
       "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos labore omnis eaque impedit illo itaque. Dignissimos consectetur adipisicing labore omnis eaque impedit illo itaque.",
       "impact": "low"
-    },
-    {
-      "id": "6",
-      "headline": "Major Floods Submerge Parts of India",
-      "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos labore omnis eaque impedit illo itaque. Dignissimos consectetur adipisicing labore omnis eaque impedit illo itaque.",
-      "impact": "medium"
     }
   ]
 }

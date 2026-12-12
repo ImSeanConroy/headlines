@@ -13,7 +13,7 @@ resource "aws_s3_bucket_versioning" "frontend" {
   bucket = aws_s3_bucket.frontend.id
 
   versioning_configuration {
-    status = "Enabled"
+    status = "Disabled"
   }
 }
 
@@ -215,7 +215,7 @@ resource "aws_s3_bucket_versioning" "artifacts" {
   bucket = aws_s3_bucket.artifacts.id
 
   versioning_configuration {
-    status = "Enabled"
+    status = "Disabled"
   }
 }
 
@@ -257,7 +257,7 @@ data "aws_iam_policy_document" "api_service_policy" {
       "logs:PutLogEvents"
     ]
     resources = [
-      "arn:aws:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:${aws_cloudwatch_log_group.api_service.name}/*:*"
+      "arn:aws:logs:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:log-group:${aws_cloudwatch_log_group.api_service.name}/*:*"
     ]
   }
   statement {
@@ -302,7 +302,7 @@ resource "aws_iam_role_policy_attachment" "api_service_attachment" {
 resource "aws_lambda_function" "api_service" {
   function_name = "${local.name_prefix}-api-service"
   handler       = "index.handler"
-  runtime       = "nodejs22.x"
+  runtime       = "nodejs24.x"
   role          = aws_iam_role.api_service.arn
   s3_bucket     = aws_s3_bucket.artifacts.id
   s3_key        = aws_s3_object.api_service_zip.key
@@ -383,12 +383,13 @@ data "aws_iam_policy_document" "update_service_policy" {
       "logs:PutLogEvents"
     ]
     resources = [
-      "arn:aws:logs:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:log-group:${aws_cloudwatch_log_group.update_service.name}/*:*"
+      "arn:aws:logs:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:log-group:${aws_cloudwatch_log_group.update_service.name}/*:*"
     ]
   }
   statement {
     effect = "Allow"
     actions = [
+      "s3:GetObject",
       "s3:PutObject"
     ]
     resources = [
@@ -428,7 +429,7 @@ resource "aws_iam_role_policy_attachment" "update_service_attachment" {
 resource "aws_lambda_function" "update_service" {
   function_name = "${local.name_prefix}-update-service"
   handler       = "index.handler"
-  runtime       = "nodejs22.x"
+  runtime       = "nodejs24.x"
   role          = aws_iam_role.update_service.arn
   s3_bucket     = aws_s3_bucket.artifacts.id
   s3_key        = aws_s3_object.update_service_zip.key
