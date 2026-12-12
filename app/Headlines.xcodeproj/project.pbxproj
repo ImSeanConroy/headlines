@@ -1,0 +1,742 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		323651D03025E0F20005A7CC /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 320E5A0C3021189F004C686F /* WidgetKit.framework */; };
+		323651D13025E0F20005A7CC /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 320E5A0E302118A0004C686F /* SwiftUI.framework */; };
+		323651DC3025E0F40005A7CC /* HeadlinesOutlookWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 323651CF3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		323652023025E3420005A7CC /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 320E5A0C3021189F004C686F /* WidgetKit.framework */; };
+		323652033025E3420005A7CC /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 320E5A0E302118A0004C686F /* SwiftUI.framework */; };
+		3236520E3025E3430005A7CC /* HeadlinesReportWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 323652013025E3420005A7CC /* HeadlinesReportWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		323651DA3025E0F40005A7CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EEFB63442F8C1ECF004B258B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 323651CE3025E0F20005A7CC;
+			remoteInfo = HeadlinesOutlookWidgetExtension;
+		};
+		3236520C3025E3430005A7CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EEFB63442F8C1ECF004B258B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 323652003025E3420005A7CC;
+			remoteInfo = HeadlinesReportWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		320E5A1F302118A2004C686F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				323651DC3025E0F40005A7CC /* HeadlinesOutlookWidgetExtension.appex in Embed Foundation Extensions */,
+				3236520E3025E3430005A7CC /* HeadlinesReportWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		320E5A0C3021189F004C686F /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		320E5A0E302118A0004C686F /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		323651CF3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HeadlinesOutlookWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		323652013025E3420005A7CC /* HeadlinesReportWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HeadlinesReportWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EEFB634C2F8C1ECF004B258B /* Headlines.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Headlines.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		323651E03025E0F40005A7CC /* Exceptions for "HeadlinesOutlookWidget" folder in "HeadlinesOutlookWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 323651CE3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension */;
+		};
+		323651F53025E1BA0005A7CC /* Exceptions for "Headlines" folder in "HeadlinesOutlookWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Features/Report/Models/FeedResponse.swift,
+				Features/Report/Models/FeedState.swift,
+				Features/Report/Models/Impact.swift,
+				Features/Report/Models/Outlook.swift,
+				Features/Report/Models/Report.swift,
+				Features/Report/Networking/FeedService.swift,
+				Features/Report/Views/Components/ImpactIcon.swift,
+				Resources/Assets.xcassets,
+			);
+			target = 323651CE3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension */;
+		};
+		323652123025E3430005A7CC /* Exceptions for "HeadlinesReportWidget" folder in "HeadlinesReportWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */;
+		};
+		323652283025E3B20005A7CC /* Exceptions for "HeadlinesOutlookWidget" folder in "HeadlinesReportWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/HeadlineEntry.swift,
+				Views/ErrorWidgetView.swift,
+			);
+			target = 323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */;
+		};
+		3236522B3025E3BD0005A7CC /* Exceptions for "Headlines" folder in "HeadlinesReportWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Features/Report/Models/FeedResponse.swift,
+				Features/Report/Models/FeedState.swift,
+				Features/Report/Models/Impact.swift,
+				Features/Report/Models/Outlook.swift,
+				Features/Report/Models/Report.swift,
+				Features/Report/Networking/FeedService.swift,
+				Features/Report/Views/Components/ImpactIcon.swift,
+				Resources/Assets.xcassets,
+			);
+			target = 323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */;
+		};
+		EED833892F8C3F980085ADF1 /* Exceptions for "Headlines" folder in "Headlines" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = EEFB634B2F8C1ECF004B258B /* Headlines */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		323651D23025E0F20005A7CC /* HeadlinesOutlookWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				323651E03025E0F40005A7CC /* Exceptions for "HeadlinesOutlookWidget" folder in "HeadlinesOutlookWidgetExtension" target */,
+				323652283025E3B20005A7CC /* Exceptions for "HeadlinesOutlookWidget" folder in "HeadlinesReportWidgetExtension" target */,
+			);
+			path = HeadlinesOutlookWidget;
+			sourceTree = "<group>";
+		};
+		323652043025E3420005A7CC /* HeadlinesReportWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				323652123025E3430005A7CC /* Exceptions for "HeadlinesReportWidget" folder in "HeadlinesReportWidgetExtension" target */,
+			);
+			path = HeadlinesReportWidget;
+			sourceTree = "<group>";
+		};
+		EEFB634E2F8C1ECF004B258B /* Headlines */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				EED833892F8C3F980085ADF1 /* Exceptions for "Headlines" folder in "Headlines" target */,
+				323651F53025E1BA0005A7CC /* Exceptions for "Headlines" folder in "HeadlinesOutlookWidgetExtension" target */,
+				3236522B3025E3BD0005A7CC /* Exceptions for "Headlines" folder in "HeadlinesReportWidgetExtension" target */,
+			);
+			path = Headlines;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		323651CC3025E0F20005A7CC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				323651D13025E0F20005A7CC /* SwiftUI.framework in Frameworks */,
+				323651D03025E0F20005A7CC /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		323651FE3025E3420005A7CC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				323652033025E3420005A7CC /* SwiftUI.framework in Frameworks */,
+				323652023025E3420005A7CC /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EEFB63492F8C1ECF004B258B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		320E5A0B3021189F004C686F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				320E5A0C3021189F004C686F /* WidgetKit.framework */,
+				320E5A0E302118A0004C686F /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		EEFB63432F8C1ECF004B258B = {
+			isa = PBXGroup;
+			children = (
+				EEFB634E2F8C1ECF004B258B /* Headlines */,
+				323651D23025E0F20005A7CC /* HeadlinesOutlookWidget */,
+				323652043025E3420005A7CC /* HeadlinesReportWidget */,
+				320E5A0B3021189F004C686F /* Frameworks */,
+				EEFB634D2F8C1ECF004B258B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EEFB634D2F8C1ECF004B258B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EEFB634C2F8C1ECF004B258B /* Headlines.app */,
+				323651CF3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension.appex */,
+				323652013025E3420005A7CC /* HeadlinesReportWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		323651CE3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 323651DD3025E0F40005A7CC /* Build configuration list for PBXNativeTarget "HeadlinesOutlookWidgetExtension" */;
+			buildPhases = (
+				323651CB3025E0F20005A7CC /* Sources */,
+				323651CC3025E0F20005A7CC /* Frameworks */,
+				323651CD3025E0F20005A7CC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				323651D23025E0F20005A7CC /* HeadlinesOutlookWidget */,
+			);
+			name = HeadlinesOutlookWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = HeadlinesOutlookWidgetExtension;
+			productReference = 323651CF3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3236520F3025E3430005A7CC /* Build configuration list for PBXNativeTarget "HeadlinesReportWidgetExtension" */;
+			buildPhases = (
+				323651FD3025E3420005A7CC /* Sources */,
+				323651FE3025E3420005A7CC /* Frameworks */,
+				323651FF3025E3420005A7CC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				323652043025E3420005A7CC /* HeadlinesReportWidget */,
+			);
+			name = HeadlinesReportWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = HeadlinesReportWidgetExtension;
+			productReference = 323652013025E3420005A7CC /* HeadlinesReportWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		EEFB634B2F8C1ECF004B258B /* Headlines */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EEFB63592F8C1ED1004B258B /* Build configuration list for PBXNativeTarget "Headlines" */;
+			buildPhases = (
+				EEFB63482F8C1ECF004B258B /* Sources */,
+				EEFB63492F8C1ECF004B258B /* Frameworks */,
+				EEFB634A2F8C1ECF004B258B /* Resources */,
+				320E5A1F302118A2004C686F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				323651DB3025E0F40005A7CC /* PBXTargetDependency */,
+				3236520D3025E3430005A7CC /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				EEFB634E2F8C1ECF004B258B /* Headlines */,
+			);
+			name = Headlines;
+			packageProductDependencies = (
+			);
+			productName = Headlines;
+			productReference = EEFB634C2F8C1ECF004B258B /* Headlines.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EEFB63442F8C1ECF004B258B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					323651CE3025E0F20005A7CC = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					323652003025E3420005A7CC = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					EEFB634B2F8C1ECF004B258B = {
+						CreatedOnToolsVersion = 26.4;
+					};
+				};
+			};
+			buildConfigurationList = EEFB63472F8C1ECF004B258B /* Build configuration list for PBXProject "Headlines" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = EEFB63432F8C1ECF004B258B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EEFB634D2F8C1ECF004B258B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EEFB634B2F8C1ECF004B258B /* Headlines */,
+				323651CE3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension */,
+				323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		323651CD3025E0F20005A7CC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		323651FF3025E3420005A7CC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EEFB634A2F8C1ECF004B258B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		323651CB3025E0F20005A7CC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		323651FD3025E3420005A7CC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EEFB63482F8C1ECF004B258B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		323651DB3025E0F40005A7CC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 323651CE3025E0F20005A7CC /* HeadlinesOutlookWidgetExtension */;
+			targetProxy = 323651DA3025E0F40005A7CC /* PBXContainerItemProxy */;
+		};
+		3236520D3025E3430005A7CC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 323652003025E3420005A7CC /* HeadlinesReportWidgetExtension */;
+			targetProxy = 3236520C3025E3430005A7CC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		323651DE3025E0F40005A7CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 28PW3Z7VAA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HeadlinesOutlookWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HeadlinesOutlookWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines.HeadlinesOutlookWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		323651DF3025E0F40005A7CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 28PW3Z7VAA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HeadlinesOutlookWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HeadlinesOutlookWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines.HeadlinesOutlookWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		323652103025E3430005A7CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 28PW3Z7VAA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HeadlinesReportWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HeadlinesReportWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines.HeadlinesReportWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		323652113025E3430005A7CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 28PW3Z7VAA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HeadlinesReportWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = HeadlinesReportWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines.HeadlinesReportWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		EEFB63572F8C1ED1004B258B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 28PW3Z7VAA;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		EEFB63582F8C1ED1004B258B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 28PW3Z7VAA;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		EEFB635A2F8C1ED1004B258B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 28PW3Z7VAA;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Headlines/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Headlines;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EEFB635B2F8C1ED1004B258B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 28PW3Z7VAA;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Headlines/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Headlines;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.imseanconroy.headlines;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		323651DD3025E0F40005A7CC /* Build configuration list for PBXNativeTarget "HeadlinesOutlookWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				323651DE3025E0F40005A7CC /* Debug */,
+				323651DF3025E0F40005A7CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3236520F3025E3430005A7CC /* Build configuration list for PBXNativeTarget "HeadlinesReportWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				323652103025E3430005A7CC /* Debug */,
+				323652113025E3430005A7CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EEFB63472F8C1ECF004B258B /* Build configuration list for PBXProject "Headlines" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EEFB63572F8C1ED1004B258B /* Debug */,
+				EEFB63582F8C1ED1004B258B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EEFB63592F8C1ED1004B258B /* Build configuration list for PBXNativeTarget "Headlines" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EEFB635A2F8C1ED1004B258B /* Debug */,
+				EEFB635B2F8C1ED1004B258B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = EEFB63442F8C1ECF004B258B /* Project object */;
+}
