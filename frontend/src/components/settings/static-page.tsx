@@ -6,11 +6,9 @@ interface StaticPageProps {
 }
 
 const StaticPage: React.FC<StaticPageProps> = ({ content }) => (
-    <div className="space-y-4 text-sm text-zinc-500 dark:text-zinc-400">
+    <div className="flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground">
         {content.heading && (
-            <h3 className="font-medium text-zinc-900 dark:text-white">
-                {content.heading}
-            </h3>
+            <h3 className="font-medium text-foreground">{content.heading}</h3>
         )}
 
         {content.paragraphs.map((paragraph, index) => (

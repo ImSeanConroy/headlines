@@ -1,9 +1,12 @@
 import { useState, useCallback, useEffect } from "react";
 import { useCookieConsent } from "../components/context/cookie-provider";
 import type { Report } from "../types/report";
-import { isCacheValidForCurrentRefreshWindow } from "../utils/refresh";
+import {
+  getRemainingSecondsUntilNextRefresh,
+  isCacheValidForCurrentRefreshWindow,
+} from "../utils/refresh";
 
-interface Outlook {
+export interface Outlook {
   headlineLines: string[];
   description: string;
   date: string;
@@ -25,6 +28,18 @@ interface CachedDailyReport {
 
 const CACHE_KEY = "headline_daily_report_cache";
 
+const clearCachedReport = () => {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  try {
+    window.localStorage.removeItem(CACHE_KEY);
+  } catch {
+    // Ignore storage failures so the app can continue with live data.
+  }
+};
+
 const readCachedReport = (): CachedDailyReport | null => {
   if (typeof window === "undefined") {
     return null;
@@ -38,11 +53,13 @@ const readCachedReport = (): CachedDailyReport | null => {
 
     const parsedValue = JSON.parse(rawValue) as Partial<CachedDailyReport>;
     if (!parsedValue.fetchedAt || !parsedValue.reports) {
+      clearCachedReport();
       return null;
     }
 
     const fetchedAt = new Date(parsedValue.fetchedAt);
     if (Number.isNaN(fetchedAt.getTime())) {
+      clearCachedReport();
       return null;
     }
 
@@ -52,6 +69,7 @@ const readCachedReport = (): CachedDailyReport | null => {
       fetchedAt: fetchedAt.toISOString(),
     };
   } catch {
+    clearCachedReport();
     return null;
   }
 };
@@ -103,11 +121,16 @@ export function useDailyReport(): UseDailyReportResult {
     } catch (error) {
       console.error("Fetch error:", error);
 
-      if (cachedValue) {
+      if (
+        cachedValue &&
+        isCacheValidForCurrentRefreshWindow(new Date(cachedValue.fetchedAt))
+      ) {
         setOutlook(cachedValue.outlook);
         setReports(cachedValue.reports);
         return;
       }
+
+      clearCachedReport();
 
       setIsError(true);
     } finally {
@@ -135,6 +158,64 @@ export function useDailyReport(): UseDailyReportResult {
     }
 
     fetchData();
+  }, [consent, fetchData]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    let isCancelled = false;
+    let refreshTimer: number | undefined;
+
+    const scheduleRefresh = () => {
+      const millisecondsUntilRefresh = Math.max(
+        1000,
+        Math.ceil(getRemainingSecondsUntilNextRefresh() * 1000) + 500,
+      );
+
+      refreshTimer = window.setTimeout(async () => {
+        if (isCancelled) {
+          return;
+        }
+
+        await fetchData();
+
+        if (!isCancelled) {
+          scheduleRefresh();
+        }
+      }, millisecondsUntilRefresh);
+    };
+
+    const refreshIfCacheExpired = () => {
+      if (consent !== "accepted") {
+        return;
+      }
+
+      const cachedValue = readCachedReport();
+      if (
+        !cachedValue ||
+        !isCacheValidForCurrentRefreshWindow(new Date(cachedValue.fetchedAt))
+      ) {
+        void fetchData();
+      }
+    };
+
+    scheduleRefresh();
+
+    window.addEventListener("focus", refreshIfCacheExpired);
+    document.addEventListener("visibilitychange", refreshIfCacheExpired);
+
+    return () => {
+      isCancelled = true;
+
+      if (refreshTimer !== undefined) {
+        window.clearTimeout(refreshTimer);
+      }
+
+      window.removeEventListener("focus", refreshIfCacheExpired);
+      document.removeEventListener("visibilitychange", refreshIfCacheExpired);
+    };
   }, [consent, fetchData]);
 
   return { isLoading, isError, outlook, reports, fetchData };

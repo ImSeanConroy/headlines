@@ -1,4 +1,5 @@
 import SignalIcon from "./signal-icon";
+import { Card, CardDescription, CardTitle } from "../ui/card";
 
 interface ReportProps {
   impact: "high" | "medium" | "low";
@@ -8,21 +9,17 @@ interface ReportProps {
 
 const ReportCard = ({ impact, headline, description }: ReportProps) => {
   return (
-    <div className="border border-zinc-200 dark:border-zinc-700 p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 shadow-lg">
-      <div className="flex flex-row items-start justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="md:text-base font-medium leading-tight dark:text-white">
-            {headline}
-          </h1>
-          <p className="text-sm md:text-base text-zinc-500 dark:text-zinc-400">
-            {description}
-          </p>
-        </div>
-        <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center">
-          <SignalIcon impact={impact} />
-        </div>
+    <Card className="justify-center gap-1.5 px-4 py-4 shadow-none transition-colors hover:bg-accent/40 sm:px-5 lg:flex-1">
+      <div className="flex items-start gap-3 sm:items-center">
+        {/* Headlines wrap on small screens rather than truncating to a few words */}
+        <CardTitle className="min-w-0 flex-1 text-sm leading-snug font-medium sm:truncate md:text-base">
+          {headline}
+        </CardTitle>
+        <SignalIcon impact={impact} />
       </div>
-    </div>
+
+      <CardDescription>{description}</CardDescription>
+    </Card>
   );
 };
 

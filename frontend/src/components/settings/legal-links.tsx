@@ -1,53 +1,52 @@
 import React from "react";
-import { IoChevronForward } from "react-icons/io5";
+import { ChevronRight, CircleHelp } from "lucide-react";
 import { links } from "../data/legal";
 import type { SettingsView } from "../types";
+import SectionHeading from "./section-heading";
 
 interface LegalLinksProps {
     onNavigate: (view: SettingsView) => void;
 }
 
+const rowClassName =
+    "flex w-full cursor-pointer items-center justify-between gap-3 p-4 text-left transition-colors hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:outline-none";
+
 const LegalLinks: React.FC<LegalLinksProps> = ({ onNavigate }) => (
     <>
         {/* FAQ */}
         <section className="mb-6">
-            <button
-                onClick={() => onNavigate("faq")}
-                className="flex w-full items-center justify-between rounded-xl border border-zinc-200 p-4 transition hover:bg-zinc-50 dark:border-zinc-700 dark:hover:bg-zinc-800 cursor-pointer"
-            >
-                <div className="text-left">
-                    <p className="font-medium text-zinc-900 dark:text-white">
-                        Frequently Asked Questions
-                    </p>
-                    <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                        Find answers to common questions.
-                    </p>
-                </div>
-
-                <IoChevronForward className="text-zinc-500 dark:text-zinc-400" />
-            </button>
+            <SectionHeading>Help</SectionHeading>
+            <div className="overflow-hidden rounded-xl border">
+                <button type="button" onClick={() => onNavigate("faq")} className={rowClassName}>
+                    <div className="flex items-center gap-3">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border bg-muted text-muted-foreground">
+                            <CircleHelp className="h-4 w-4" />
+                        </div>
+                        <div className="flex flex-col gap-0.5">
+                            <span className="text-sm font-medium">Frequently asked questions</span>
+                            <span className="text-sm text-muted-foreground">
+                                Find answers to common questions.
+                            </span>
+                        </div>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                </button>
+            </div>
         </section>
 
         {/* Links */}
         <section>
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                Legal & Support
-            </h3>
-
-            <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-700">
-                {links.map((link, index) => (
+            <SectionHeading>Legal &amp; support</SectionHeading>
+            <div className="divide-y overflow-hidden rounded-xl border">
+                {links.map((link) => (
                     <button
                         key={link.label}
+                        type="button"
                         onClick={() => onNavigate(link.view)}
-                        className={`flex w-full items-center justify-between p-4 text-left transition hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer ${index !== links.length - 1
-                                ? "border-b border-zinc-200 dark:border-zinc-700"
-                                : ""
-                            }`}
+                        className={rowClassName}
                     >
-                        <span className="text-zinc-800 dark:text-zinc-200">
-                            {link.label}
-                        </span>
-                        <IoChevronForward className="text-zinc-500 dark:text-zinc-400" />
+                        <span className="text-sm">{link.label}</span>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                     </button>
                 ))}
             </div>

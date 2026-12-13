@@ -1,5 +1,7 @@
 import React from "react";
-import Checkbox from "../generic/checkbox";
+import { Badge } from "../ui/badge";
+import { Switch } from "../ui/switch";
+import SectionHeading from "./section-heading";
 
 interface CookiePreferencesProps {
     analyticsCookies: boolean;
@@ -10,55 +12,47 @@ const CookiePreferences: React.FC<CookiePreferencesProps> = ({
     analyticsCookies,
     onAnalyticsChange,
 }) => (
-    <section className="mb-8">
-        <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-            Cookie Preferences
-        </h3>
+    <section className="mb-6">
+        <SectionHeading>Cookie preferences</SectionHeading>
 
-        <p className="mb-4 text-sm text-zinc-500 dark:text-zinc-400">
-            Manage how cookies are used to provide and improve your
-            experience.
-        </p>
-
-        <div className="space-y-3">
+        <div className="divide-y rounded-xl border">
             {/* Functional */}
-            <div className="flex items-start justify-between rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
-                <div className="pr-4">
+            <div className="flex items-start justify-between gap-4 p-4">
+                <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2">
-                        <h4 className="font-medium text-zinc-900 dark:text-white">
-                            Functional Cookies
-                        </h4>
-
-                        <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-                            Required
-                        </span>
+                        <label htmlFor="functional-cookies" className="text-sm font-medium">
+                            Functional cookies
+                        </label>
+                        <Badge variant="secondary">Required</Badge>
                     </div>
-
-                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-                        Required for core functionality such as signing in,
-                        security, and remembering your preferences. These
-                        cookies are always enabled.
+                    <p className="text-sm text-muted-foreground">
+                        Needed for core functionality such as security and
+                        remembering your preferences. Always enabled.
                     </p>
                 </div>
 
-                <Checkbox checked disabled />
+                <Switch id="functional-cookies" checked disabled className="mt-0.5" />
             </div>
 
             {/* Analytics */}
-            <div className="flex items-start justify-between rounded-xl border border-zinc-200 p-4 dark:border-zinc-700">
-                <div className="pr-4">
-                    <h4 className="font-medium text-zinc-900 dark:text-white">
-                        Analytics Cookies
-                    </h4>
-
-                    <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            <div className="flex items-start justify-between gap-4 p-4">
+                <div className="flex flex-col gap-1">
+                    <label htmlFor="analytics-cookies" className="text-sm font-medium">
+                        Analytics cookies
+                    </label>
+                    <p className="text-sm text-muted-foreground">
                         Help us improve the app by collecting anonymous usage
                         information. No personally identifiable information is
                         collected.
                     </p>
                 </div>
 
-                <Checkbox checked={analyticsCookies} onChange={onAnalyticsChange} />
+                <Switch
+                    id="analytics-cookies"
+                    checked={analyticsCookies}
+                    onCheckedChange={onAnalyticsChange}
+                    className="mt-0.5"
+                />
             </div>
         </div>
     </section>

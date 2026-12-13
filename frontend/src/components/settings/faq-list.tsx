@@ -1,5 +1,6 @@
 import React from "react";
-import { IoChevronDown } from "react-icons/io5";
+import { ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { faqs } from "../data/faqs";
 
 interface FaqListProps {
@@ -8,34 +9,37 @@ interface FaqListProps {
 }
 
 const FaqList: React.FC<FaqListProps> = ({ openFaq, onToggle }) => (
-    <div className="space-y-3">
-        {faqs.map((faq, index) => (
-            <div
-                key={faq.question}
-                className="rounded-xl border border-zinc-200 dark:border-zinc-700"
-            >
-                <button
-                    onClick={() => onToggle(index)}
-                    className="flex w-full items-center justify-between p-4 text-left cursor-pointer"
-                >
-                    <span className="font-medium text-zinc-900 dark:text-white">
+    <div className="divide-y overflow-hidden rounded-xl border">
+        {faqs.map((faq, index) => {
+            const isOpen = openFaq === index;
+            const answerId = `faq-answer-${index}`;
+
+            return (
+                <div key={faq.question}>
+                    <button
+                        type="button"
+                        onClick={() => onToggle(index)}
+                        aria-expanded={isOpen}
+                        aria-controls={answerId}
+                        className="flex w-full cursor-pointer items-center justify-between gap-3 p-4 text-left text-sm font-medium transition-colors hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:outline-none"
+                    >
                         {faq.question}
-                    </span>
+                        <ChevronDown
+                            className={cn(
+                                "h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200",
+                                isOpen && "rotate-180",
+                            )}
+                        />
+                    </button>
 
-                    <IoChevronDown
-                        className={`transition dark:text-white ${
-                            openFaq === index ? "rotate-180" : ""
-                        }`}
-                    />
-                </button>
-
-                {openFaq === index && (
-                    <div className="border-t border-zinc-200 p-4 text-sm text-zinc-500 dark:text-zinc-400 dark:border-zinc-700">
-                        {faq.answer}
-                    </div>
-                )}
-            </div>
-        ))}
+                    {isOpen && (
+                        <p id={answerId} className="px-4 pb-4 text-sm text-muted-foreground">
+                            {faq.answer}
+                        </p>
+                    )}
+                </div>
+            );
+        })}
     </div>
 );
 
