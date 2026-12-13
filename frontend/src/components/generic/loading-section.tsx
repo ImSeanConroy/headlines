@@ -1,7 +1,8 @@
-import AppFrame from "../layout/app-frame";
-import SiteHeader from "../layout/site-header";
-import Footer from "../footer";
-import { Card } from "../ui/card";
+import { Card } from "@/components/ui/card";
+
+import AppFrame from "@/components/layout/app-frame";
+import SiteHeader from "@/components/layout/site-header";
+import Footer from "@/components/footer";
 
 const SKELETON_CARD_COUNT = 5;
 

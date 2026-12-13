@@ -1,13 +1,15 @@
-import ThemeToggle from "../components/generic/theme-toggle";
-import Settings from "../components/settings/settings";
 import { FaApple } from "react-icons/fa";
-import { Button } from "../components/ui/button";
-import Footer from "../components/footer";
-import ReportCard from "../components/reports/report-card";
-import type { Outlook, Report } from "../types/index";
-import ShareButton from "../components/generic/share-button";
-import AppFrame from "../components/layout/app-frame";
-import SiteHeader from "../components/layout/site-header";
+
+import { Button } from "@/components/ui/button";
+
+import type { Outlook, Report } from "@/types/index";
+import ThemeToggle from "@/components/generic/theme-toggle";
+import Settings from "@/components/settings/settings";
+import Footer from "@/components/footer";
+import ReportCard from "@/components/reports/report-card";
+import ShareButton from "@/components/generic/share-button";
+import AppFrame from "@/components/layout/app-frame";
+import SiteHeader from "@/components/layout/site-header";
 
 const ReportPage = ({
   outlook,

@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils";
 
+import { policyPath } from "@/components/data/policies";
+
 interface FooterProps {
   spaced?: boolean;
   className?: string;
@@ -19,15 +21,15 @@ const Footer = ({ spaced = false, className }: FooterProps) => {
         {!spaced && <p>© {year} Headlines</p>}
 
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a href="/" className="hover:text-foreground transition-colors">
+          <a href={policyPath("terms")} className="hover:text-foreground transition-colors">
             Terms of Use
           </a>
 
-          <a href="/" className="hover:text-foreground transition-colors">
+          <a href={policyPath("privacy")} className="hover:text-foreground transition-colors">
             Privacy Policy
           </a>
 
-          <a href="/" className="hover:text-foreground transition-colors">
+          <a href={policyPath("cookies")} className="hover:text-foreground transition-colors">
             Cookie Policy
           </a>
 

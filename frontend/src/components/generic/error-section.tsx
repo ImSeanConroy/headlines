@@ -1,8 +1,10 @@
 import { AlertTriangle, RotateCw } from "lucide-react";
-import AppFrame from "../layout/app-frame";
-import SiteHeader from "../layout/site-header";
-import Footer from "../footer";
-import { Button } from "../ui/button";
+
+import { Button } from "@/components/ui/button";
+
+import AppFrame from "@/components/layout/app-frame";
+import SiteHeader from "@/components/layout/site-header";
+import Footer from "@/components/footer";
 
 const ErrorSection = ({ onRetry }: { onRetry: () => void }) => {
   return (

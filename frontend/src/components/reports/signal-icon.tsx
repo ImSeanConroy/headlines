@@ -1,5 +1,6 @@
 import { AlertTriangle, AlertCircle, CheckCircle } from "lucide-react";
-import { Badge } from "../ui/badge";
+
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 type Impact = "high" | "medium" | "low";

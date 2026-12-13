@@ -19,12 +19,3 @@ export interface Report {
   impact: "high" | "medium" | "low";
   imageUrl?: string;
 }
-
-export type SettingsView =
-  | "settings"
-  | "privacy"
-  | "terms"
-  | "support"
-  | "contact"
-  | "faq";
-    

@@ -147,7 +147,7 @@ resource "aws_cloudfront_distribution" "frontend" {
 # === GitHub Actions OIDC Configuration ===
 
 data "aws_iam_openid_connect_provider" "github" {
-  arn = "arn:aws:iam::873929131364:oidc-provider/token.actions.githubusercontent.com"
+  arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/token.actions.githubusercontent.com"
 }
 
 data "aws_iam_policy_document" "github_s3_deploy" {
@@ -189,7 +189,7 @@ data "aws_iam_policy_document" "github_actions" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_user}/${var.github_repo}:*"]
+      values = ["repo:${var.github_user}/${var.github_repo}:ref:refs/heads/main"]
     }
   }
 }

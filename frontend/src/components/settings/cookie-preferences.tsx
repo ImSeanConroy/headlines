@@ -1,7 +1,7 @@
 import React from "react";
-import { Badge } from "../ui/badge";
-import { Switch } from "../ui/switch";
-import SectionHeading from "./section-heading";
+
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 
 interface CookiePreferencesProps {
     analyticsCookies: boolean;
@@ -13,7 +13,9 @@ const CookiePreferences: React.FC<CookiePreferencesProps> = ({
     onAnalyticsChange,
 }) => (
     <section className="mb-6">
-        <SectionHeading>Cookie preferences</SectionHeading>
+        <h3 className="mb-2.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            Cookie preferences
+        </h3>
 
         <div className="divide-y rounded-xl border">
             {/* Functional */}

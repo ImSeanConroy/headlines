@@ -1,35 +1,35 @@
 import React, { useState } from "react";
-import { Settings2 } from "lucide-react";
-import ModalHeader from "./modal-header";
-import SettingsMainView from "./settings-main-view";
-import FaqList from "./faq-list";
-import StaticPage from "./static-page";
-import { titles, staticPages } from "../data/legal";
-import type { SettingsView } from "../../types";
-import { useCookieConsent } from "../context/cookie-provider";
-import { Button } from "../ui/button";
-import { Dialog, DialogContent, DialogTrigger } from "../ui/dialog";
+import { Settings2, X } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+    Dialog,
+    DialogContent,
+    DialogTitle,
+    DialogDescription,
+    DialogTrigger,
+    DialogClose,
+} from "@/components/ui/dialog";
+
+import { useCookieConsent } from "@/components/context/cookie-provider";
+import CookiePreferences from "@/components/settings/cookie-preferences";
+import FaqList from "@/components/settings/faq-list";
 
 const Settings: React.FC = () => {
     const { consent, accept, deny } = useCookieConsent();
     const [isOpen, setIsOpen] = useState<boolean>(false);
-    const [view, setView] = useState<SettingsView>("settings");
-    const [openFaq, setOpenFaq] = useState<number | null>(0);
+    const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-    // Reset to the main view whenever the dialog closes (Esc, overlay click or close button).
     const handleOpenChange = (open: boolean) => {
         setIsOpen(open);
         if (!open) {
-            setView("settings");
-            setOpenFaq(0);
+            setOpenFaq(null);
         }
     };
 
     const toggleFaq = (index: number) => {
         setOpenFaq(openFaq === index ? null : index);
     };
-
-    const staticPageContent = staticPages[view];
 
     const analyticsCookies = consent === "accepted";
     const onAnalyticsChange = (checked: boolean) => {
@@ -53,30 +53,34 @@ const Settings: React.FC = () => {
                 </Button>
             </DialogTrigger>
 
-            <DialogContent className="max-h-[85svh] sm:max-w-xl">
-                <ModalHeader
-                    view={view}
-                    title={titles[view]}
-                    onBack={() => setView("settings")}
-                />
+            <DialogContent className="h-[90svh] sm:max-w-xl">
 
-                {/* Only the body scrolls so the header (back/close) stays reachable */}
+                <div className="flex items-start justify-between gap-3 p-5 pb-4 sm:p-6 sm:pb-5">
+                    <div className="flex min-w-0 items-start gap-2">
+                        <div className="flex flex-col gap-1.5">
+                            <DialogTitle>Preferences</DialogTitle>
+                            <DialogDescription>
+                                Manage your privacy preferences and access help, support and legal information.
+                            </DialogDescription>
+                        </div>
+                    </div>
+
+                    <DialogClose asChild>
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon-sm"
+                            className="-mr-2 -mt-1 cursor-pointer text-muted-foreground"
+                            aria-label="Close"
+                        >
+                            <X />
+                        </Button>
+                    </DialogClose>
+                </div>
+
                 <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 sm:px-6 sm:pb-6">
-                    {view === "settings" && (
-                        <SettingsMainView
-                            analyticsCookies={analyticsCookies}
-                            onAnalyticsChange={onAnalyticsChange}
-                            onNavigate={setView}
-                        />
-                    )}
-
-                    {view === "faq" && (
-                        <FaqList openFaq={openFaq} onToggle={toggleFaq} />
-                    )}
-
-                    {staticPageContent && (
-                        <StaticPage content={staticPageContent} />
-                    )}
+                    <CookiePreferences analyticsCookies={analyticsCookies} onAnalyticsChange={onAnalyticsChange} />
+                    <FaqList openFaq={openFaq} onToggle={toggleFaq} />
                 </div>
             </DialogContent>
         </Dialog>
