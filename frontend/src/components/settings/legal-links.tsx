@@ -1,7 +1,7 @@
 import React from "react";
 import { ChevronRight, CircleHelp } from "lucide-react";
 import { links } from "../data/legal";
-import type { SettingsView } from "../types";
+import type { SettingsView } from "../../types";
 import SectionHeading from "./section-heading";
 
 interface LegalLinksProps {

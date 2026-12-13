@@ -1,7 +1,7 @@
 import React from "react";
 import CookiePreferences from "./cookie-preferences";
 import LegalLinks from "./legal-links";
-import type { SettingsView } from "../types";
+import type { SettingsView } from "../../types";
 
 interface SettingsMainViewProps {
     analyticsCookies: boolean;

@@ -1,4 +1,4 @@
-import type { SettingsView } from "../types";
+import type { SettingsView } from "../../types";
 
 export interface LegalLink {
     label: string;

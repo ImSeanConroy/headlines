@@ -33,7 +33,6 @@ const SignalIcon = ({ impact }: { impact: Impact }) => {
     <Badge variant="outline" className={cn(config.className)}>
       <Icon strokeWidth={2.25} />
       {config.label}
-      {/* Shortens to "High"/"Medium"/"Low" on narrow screens to leave room for the headline */}
       <span className="hidden sm:inline">impact</span>
     </Badge>
   );

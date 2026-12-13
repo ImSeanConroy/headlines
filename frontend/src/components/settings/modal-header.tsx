@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowLeft, X } from "lucide-react";
-import type { SettingsView } from "../types";
+import type { SettingsView } from "../../types";
 import { Button } from "../ui/button";
 import { DialogClose, DialogDescription, DialogTitle } from "../ui/dialog";
 

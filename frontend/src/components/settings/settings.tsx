@@ -5,7 +5,7 @@ import SettingsMainView from "./settings-main-view";
 import FaqList from "./faq-list";
 import StaticPage from "./static-page";
 import { titles, staticPages } from "../data/legal";
-import type { SettingsView } from "../types";
+import type { SettingsView } from "../../types";
 import { useCookieConsent } from "../context/cookie-provider";
 import { Button } from "../ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "../ui/dialog";
