@@ -53,7 +53,7 @@ const Settings: React.FC = () => {
                 </Button>
             </DialogTrigger>
 
-            <DialogContent className="h-[90svh] sm:max-w-xl">
+            <DialogContent className="h-[90svh] sm:max-w-xl bg-card">
 
                 <div className="flex items-start justify-between gap-3 p-5 pb-4 sm:p-6 sm:pb-5">
                     <div className="flex min-w-0 items-start gap-2">
