@@ -7,34 +7,29 @@
 
 import SwiftUI
 
+/// Skeleton that mirrors the loaded layout so nothing jumps when data arrives,
+/// matching the web's `LoadingSection`.
 struct LoadingPage: View {
+
+    @State private var isPulsing = false
+
     var body: some View {
-        VStack(spacing: 0) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(Color("Background"))
-            
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 10)
-                            .stroke(Color(.separator), lineWidth: 0.5)
-                    )
-                    .frame(width: 40, height: 40)
-
-                ProgressView()
-                    .tint(.secondary)
+        FeedView(feed: .sample, onRefresh: {})
+            .redacted(reason: .placeholder)
+            .opacity(isPulsing ? 0.45 : 1)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .overlay {
+                // Single element so VoiceOver announces the state instead of placeholder text.
+                Color.clear
+                    .accessibilityElement()
+                    .accessibilityLabel("Loading today’s outlook")
             }
-
-            Text("Loading today's outlook...")
-                .font(.headline)
-                .foregroundStyle(.primary)
-                .padding(.top, 12)
-
-            Text("Gathering the latest reports and insights")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .padding(.top, 4)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onAppear {
+                withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) {
+                    isPulsing = true
+                }
+            }
     }
 }
 

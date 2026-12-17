@@ -10,10 +10,14 @@ import SwiftData
 
 @main
 struct HeadlinesApp: App {
-    
+
     @AppStorage("hasOnboarded") private var hasOnboarded = false
-    @AppStorage("useSystemTheme") private var useSystemTheme = false
-    
+    @AppStorage(AppTheme.storageKey) private var appTheme: AppTheme = .system
+
+    init() {
+        AppTheme.migrateLegacyPreference()
+    }
+
     var body: some Scene {
         WindowGroup {
             Group {
@@ -25,8 +29,9 @@ struct HeadlinesApp: App {
                     }
                 }
             }
-            .background(Color("Background"))
-            .preferredColorScheme(useSystemTheme ? nil : ColorScheme.dark)
+            .background(Theme.background)
+            .tint(Theme.foreground)
+            .preferredColorScheme(appTheme.colorScheme)
         }
     }
 }

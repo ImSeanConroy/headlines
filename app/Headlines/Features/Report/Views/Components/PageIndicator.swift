@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct PageIndicator: View {
-    
+
     let current: Int
     let total: Int
 
@@ -16,11 +16,13 @@ struct PageIndicator: View {
         HStack(spacing: 6) {
             ForEach(0..<total, id: \.self) { index in
                 Capsule()
-                    .fill(index == current ? Color.primary : Color.secondary.opacity(0.25))
-                    .frame(width: index == current ? 28 : 10, height: 4)
+                    .fill(index == current ? Theme.foreground : Theme.border)
+                    .frame(width: index == current ? 20 : 6, height: 6)
                     .animation(.easeInOut(duration: 0.2), value: current)
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Page \(current + 1) of \(total)")
     }
 }
 

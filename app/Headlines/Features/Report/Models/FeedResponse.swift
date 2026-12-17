@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct FeedResponse: Codable {
+struct FeedResponse: Codable, Equatable {
     let outlook: Outlook
     let reports: [Report]
 }

@@ -16,38 +16,44 @@ struct HeadlinesOutlookProvider: TimelineProvider {
 
     func getSnapshot(in context: Context, completion: @escaping (HeadlineEntry) -> Void) {
         Task {
-            completion(await makeEntry())
+            completion(await makeEntry().entry)
         }
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<HeadlineEntry>) -> Void) {
         Task {
-            let calendar = Calendar.current
-            let now = Date()
-            let nextDay = calendar.date(
-                byAdding: .day,
-                value: 1,
-                to: calendar.startOfDay(for: now)
-            )!
-            
-            let entry = await makeEntry()
-            let timeline = Timeline(entries: [entry], policy: .after(nextDay))
-            
-            completion(timeline)
+            let (entry, isFresh) = await makeEntry()
+
+            // Reload just after the daily report is published, or retry soon
+            // if the network was unavailable.
+            let nextReload = isFresh
+                ? FeedService.nextUpdateDate()
+                : Date.now.addingTimeInterval(30 * 60)
+
+            completion(Timeline(entries: [entry], policy: .after(nextReload)))
         }
     }
 
-    private func makeEntry() async -> HeadlineEntry {
-        do {
-            let feed = try await FeedService().fetchFeed()
-            return HeadlineEntry(date: Date(), feed: feed, errorMessage: "")
-        } catch {
-            return HeadlineEntry(
-                date: Date(),
+    private func makeEntry() async -> (entry: HeadlineEntry, isFresh: Bool) {
+        let service = FeedService()
+
+        if let feed = try? await service.fetchFeed() {
+            return (HeadlineEntry(date: .now, feed: feed, errorMessage: ""), true)
+        }
+
+        // Offline: show the last report we have rather than an error.
+        if let cached = service.cachedFeed() {
+            return (HeadlineEntry(date: .now, feed: cached, errorMessage: ""), false)
+        }
+
+        return (
+            HeadlineEntry(
+                date: .now,
                 feed: nil,
                 errorMessage: "Something went wrong while fetching the latest reports."
-            )
-        }
+            ),
+            false
+        )
     }
 }
 

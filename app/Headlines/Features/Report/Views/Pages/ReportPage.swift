@@ -9,11 +9,20 @@ import SwiftUI
 
 struct ReportPage: View {
     @State private var viewModel = FeedViewModel()
-    
+    @Environment(\.scenePhase) private var scenePhase
+
     var body: some View {
-        content.task {
-            await viewModel.loadFeed()
-        }
+        content
+            .task {
+                await viewModel.loadFeed()
+            }
+            .onChange(of: scenePhase) { _, phase in
+                // The app can sit in the background across the daily update,
+                // so check for a newer report whenever it comes back.
+                if phase == .active {
+                    Task { await viewModel.loadFeed() }
+                }
+            }
     }
     
     @ViewBuilder

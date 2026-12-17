@@ -7,38 +7,52 @@
 
 import SwiftUI
 
+/// Matches the web's `ErrorSection`.
 struct ErrorPage: View {
-    
+
     let message: String
     let onRetry: () -> Void
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 0) {
+            SiteHeader()
 
-            ImpactIcon(impact: .high, size: 40)
+            Spacer()
 
-            Text("Unable to load today's outlook")
-                .font(.headline.weight(.medium))
-                .foregroundStyle(.primary)
-                .padding(.top, 12)
+            VStack(spacing: 16) {
+                ImpactIcon(impact: .high, size: 40)
+                    .accessibilityHidden(true)
 
-            Text("Something went wrong while fetching the latest reports.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+                VStack(spacing: 6) {
+                    Text("Unable to load today’s outlook")
+                        .font(.title3.weight(.medium))
+                        .foregroundStyle(Theme.foreground)
+
+                    Text("Something went wrong while fetching the latest reports. Please try again.")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.mutedForeground)
+                }
                 .multilineTextAlignment(.center)
-                .padding(.top, 4)
-                .frame(maxWidth: 280)
+                .frame(maxWidth: 320)
 
-            Button("Try again", action: onRetry)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(Color(.systemBackground))
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .background(Color.primary)
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-                .padding(.top, 16)
+                Button {
+                    Haptics.light()
+                    onRetry()
+                } label: {
+                    Label("Try again", systemImage: "arrow.clockwise")
+                        .labelStyle(.titleAndIcon)
+                }
+                .buttonStyle(.outline)
+            }
+            .frame(maxWidth: .infinity)
+
+            Spacer()
         }
+        .padding(.horizontal, 20)
+        .padding(.top, 16)
+        .padding(.bottom, 24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Theme.background)
     }
 }
 

@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct Report: Codable, Identifiable {
+struct Report: Codable, Identifiable, Equatable {
     let id: String
     let headline: String
     let description: String

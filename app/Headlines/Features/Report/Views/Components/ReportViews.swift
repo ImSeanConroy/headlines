@@ -8,50 +8,54 @@
 import SwiftUI
 
 struct ReportsListView: View {
-    
+
     let reports: [Report]
-    let onRefresh: () -> Void
+    var showsImpactLabels = true
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 12) {
             ForEach(reports) { report in
-                ReportCardView(report: report)
+                ReportCardView(report: report, showsImpactLabel: showsImpactLabels)
             }
         }
-        .outCard()
     }
 }
 
+/// A single report, matching the web's `ReportCard`.
 struct ReportCardView: View {
-    
+
     let report: Report
+    var showsImpactLabel = true
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top, spacing: 8) {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .top, spacing: 12) {
                 Text(report.headline)
-                    .font(.headline.weight(.medium))
-                    .foregroundStyle(.primary)
-                
-                Spacer()
-                
-                ImpactIcon(impact: report.impact, size: 32)
-                    .padding(.top, 2)
+                    .font(.callout.weight(.medium))
+                    .foregroundStyle(Theme.foreground)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                ImpactBadge(impact: report.impact, showsLabel: showsImpactLabel)
             }
-            
+
             Text(report.description)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.mutedForeground)
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .innerCard()
+        .cardStyle()
+        .accessibilityElement(children: .combine)
     }
 }
 
 #Preview("Report List") {
-    ReportsListView(reports: Report.samples, onRefresh: {})
+    ReportsListView(reports: Report.samples)
+        .padding()
 }
 
 #Preview("Report Card") {
     ReportCardView(report: .sample)
+        .padding()
 }
-

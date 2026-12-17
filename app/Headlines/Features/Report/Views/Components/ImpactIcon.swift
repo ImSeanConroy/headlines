@@ -4,39 +4,38 @@
 //
 //  Created by Sean Conroy on 12/04/2026.
 //
+//  Shared with both widget extensions — keep dependencies to `Impact` only.
+//
 
 import SwiftUI
 
+/// Square, tinted icon tile for an impact level.
 struct ImpactIcon: View {
-    
+
     let impact: Impact
     var size: CGFloat = 24
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 8)
-                .fill(impact.color.opacity(0.1))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(impact.color.opacity(0.3), lineWidth: 0.5)
-                )
-                .frame(width: size, height: size)
+        let shape = RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
 
-            Image(systemName: impact.icon)
-                .font(.system(size: size * 0.5, weight: .regular))
-                .foregroundStyle(impact.color)
-        }
+        Image(systemName: impact.icon)
+            .font(.system(size: size * 0.45, weight: .semibold))
+            .foregroundStyle(impact.color)
+            .frame(width: size, height: size)
+            .background(impact.fill, in: shape)
+            .overlay(shape.strokeBorder(impact.border, lineWidth: 1))
+            .accessibilityLabel("\(impact.label) impact")
     }
 }
 
 #Preview("High") {
-    ImpactIcon(impact: .high)
+    ImpactIcon(impact: .high, size: 40)
 }
 
 #Preview("Medium") {
-    ImpactIcon(impact: .medium)
+    ImpactIcon(impact: .medium, size: 40)
 }
 
 #Preview("Low") {
-    ImpactIcon(impact: .low)
+    ImpactIcon(impact: .low, size: 40)
 }

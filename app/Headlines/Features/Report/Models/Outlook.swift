@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct Outlook: Codable {
+struct Outlook: Codable, Equatable {
     let headlineLines: [String]
     let date: String
     let description: String

@@ -11,6 +11,8 @@ struct OnboardingView: View {
 
     let onFinish: () -> Void
 
+    @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 32
+
     private let features: [Report] = [
         Report(
             id: "1",
@@ -31,39 +33,45 @@ struct OnboardingView: View {
             impact: .low
         )
     ]
-        
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-                    
-            Spacer()
-                    
-            VStack(alignment: .leading, spacing: 8) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Headlines".uppercased())
-                        .font(.footnote.weight(.medium))
-                        .foregroundStyle(.secondary)
-                        .kerning(0.8)
-                   
-                    Text("Just the Facts.")
-                        .font(.system(size: 36, weight: .bold))
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    SiteHeader()
+
+                    Spacer(minLength: 32)
+
+                    VStack(alignment: .leading, spacing: 28) {
+                        VStack(alignment: .leading, spacing: 16) {
+                            Text("Just the \(Text("facts").foregroundStyle(Theme.mutedForeground)), nothing else.")
+                                .font(.system(size: titleSize))
+                                .foregroundStyle(Theme.foreground)
+                                .accessibilityAddTraits(.isHeader)
+
+                            Text("AI-written summaries of what's actually happening in the world — no fluff, no filler, no doomscrolling required.")
+                                .font(.subheadline)
+                                .foregroundStyle(Theme.mutedForeground)
+                                .lineSpacing(2)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+
+                        ReportsListView(reports: features, showsImpactLabels: false)
+
+//                        A
+                        
+                    }
                 }
-                
-                Text("AI-written summaries of what's actually happening in the world — no fluff, no filler, no doomscrolling required.")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .lineSpacing(3)
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 24)
+                .frame(minHeight: proxy.size.height, alignment: .top)
+                .iPadReadableContent(maxWidth: 560)
             }
-                    
-            ReportsListView(reports: features, onRefresh: {})
-                
-            ActionButton(title: "Next", trailingIcon: "chevron.right", action: {
-                Haptics.success()
-                onFinish()
-            })
+            .scrollIndicators(.hidden)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 24)
-        .background(Color("Background"))
+        .background(Theme.background)
     }
 }
 

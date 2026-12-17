@@ -1,6 +1,6 @@
 //
 //  View+iPadLayout.swift
-//  Countdown
+//  Headlines
 //
 //  Created by Sean Conroy on 01/03/2026.
 //
