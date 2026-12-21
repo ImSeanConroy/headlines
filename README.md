@@ -3,6 +3,8 @@
 Headlines is a full-stack news summary project that publishes a daily, AI-generated global briefing.
 It combines a React frontend, AWS Lambda services, S3 storage, API Gateway, CloudFront, and Terraform-managed infrastructure.
 
+![Project Colors Demo](.github/imgs/repo-img.png) 
+
 ## Table of Contents
 
 - [About the Project](#about-the-project)
